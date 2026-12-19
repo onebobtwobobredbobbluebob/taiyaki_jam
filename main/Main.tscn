@@ -1,58 +1,13 @@
 [gd_scene format=3 uid="uid://ekvt1amehlo"]
 
-[ext_resource type="Texture2D" uid="uid://bkmejbi7t8kwd" path="res://assets/zombiey_bite.png" id="1_qv31u"]
-[ext_resource type="Script" uid="uid://cn6iwmsclbmc" path="res://main/animations.gd" id="2_wbnyf"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wbnyf"]
-atlas = ExtResource("1_qv31u")
-region = Rect2(0, 0, 120, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5kcm4"]
-atlas = ExtResource("1_qv31u")
-region = Rect2(0, 180, 120, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cmtxc"]
-atlas = ExtResource("1_qv31u")
-region = Rect2(0, 360, 120, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tv7ag"]
-atlas = ExtResource("1_qv31u")
-region = Rect2(0, 540, 120, 180)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_d5n2w"]
-animations = [{
-"frames": [{
-"duration": 0.5,
-"texture": SubResource("AtlasTexture_wbnyf")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5kcm4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cmtxc")
-}, {
-"duration": 0.01,
-"texture": SubResource("AtlasTexture_tv7ag")
-}],
-"loop": 0,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d5n2w"]
+[ext_resource type="Script" uid="uid://cwdkmuriko0o8" path="res://main/main.gd" id="1_cmtxc"]
+[ext_resource type="Script" uid="uid://dkccpq7pn134" path="res://main/node_2d.gd" id="2_wbnyf"]
 
 [node name="Main" type="Node2D" unique_id=1502721829]
+script = ExtResource("1_cmtxc")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1881998933]
 
-[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1734519714]
-gravity_scale = 0.0
-
-[node name="Animations" type="AnimatedSprite2D" parent="RigidBody2D" unique_id=232280404]
-sprite_frames = SubResource("SpriteFrames_d5n2w")
-frame_progress = 0.79851073
-offset = Vector2(0, -90)
+[node name="Node2D" type="Node2D" parent="." unique_id=1836566881]
+y_sort_enabled = true
 script = ExtResource("2_wbnyf")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=370946734]
-shape = SubResource("CapsuleShape2D_d5n2w")

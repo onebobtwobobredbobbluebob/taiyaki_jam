@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://b7xcyspe5k7mu"]
+
+[ext_resource type="Script" uid="uid://dcrt2kyh2rkd6" path="res://main/zomb.gd" id="1_7v733"]
+[ext_resource type="Texture2D" uid="uid://bkmejbi7t8kwd" path="res://assets/zombiey_bite.png" id="2_x6820"]
+[ext_resource type="Script" uid="uid://cn6iwmsclbmc" path="res://main/animations.gd" id="3_gglxk"]
+[ext_resource type="Texture2D" uid="uid://bbf7oj2q7y63y" path="res://assets/guy_idle.png" id="3_x6820"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbnyf"]
+atlas = ExtResource("2_x6820")
+region = Rect2(0, 0, 120, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kcm4"]
+atlas = ExtResource("2_x6820")
+region = Rect2(0, 180, 120, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmtxc"]
+atlas = ExtResource("2_x6820")
+region = Rect2(0, 360, 120, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tv7ag"]
+atlas = ExtResource("2_x6820")
+region = Rect2(0, 540, 120, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d5n2w"]
+animations = [{
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_wbnyf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kcm4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cmtxc")
+}, {
+"duration": 0.01,
+"texture": SubResource("AtlasTexture_tv7ag")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_x6820")
+}],
+"loop": 1,
+"name": &"guy",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d5n2w"]
+radius = 21.0
+height = 98.0
+
+[node name="Zomb" type="Area2D" unique_id=951704773]
+script = ExtResource("1_7v733")
+
+[node name="Animations" type="AnimatedSprite2D" parent="." unique_id=880244894]
+sprite_frames = SubResource("SpriteFrames_d5n2w")
+offset = Vector2(0, -90)
+script = ExtResource("3_gglxk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1428963838]
+position = Vector2(0, -51)
+shape = SubResource("CapsuleShape2D_d5n2w")

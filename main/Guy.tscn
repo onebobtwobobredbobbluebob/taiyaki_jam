@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://i81mlethg6gv"]
+
+[ext_resource type="Script" uid="uid://e08xtrvee4ok" path="res://main/guy.gd" id="1_gd53v"]
+[ext_resource type="Texture2D" uid="uid://bbf7oj2q7y63y" path="res://assets/guy_idle.png" id="2_gd53v"]
+[ext_resource type="Script" uid="uid://bpm12ckx7qls6" path="res://main/animations_guy.gd" id="3_gd53v"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lvsmd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gd53v")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d5n2w"]
+
+[node name="Guy" type="Area2D" unique_id=951704773]
+script = ExtResource("1_gd53v")
+
+[node name="Animations" type="AnimatedSprite2D" parent="." unique_id=880244894]
+sprite_frames = SubResource("SpriteFrames_lvsmd")
+offset = Vector2(0, -90)
+script = ExtResource("3_gd53v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1428963838]
+shape = SubResource("CapsuleShape2D_d5n2w")
