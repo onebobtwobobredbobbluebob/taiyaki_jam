@@ -6,7 +6,7 @@ const GUY = preload("uid://i81mlethg6gv")
 
 
 func _ready() -> void:
-	for i in 50:
+	for i in 5:
 		var zomb = ZOMB.instantiate()
 		var pos = find_pos()
 		zomb.position = pos

@@ -75,6 +75,7 @@ func _process(delta: float) -> void:
 	if moving == true:
 		timer += delta * 800 * step_multiplier * sprint
 		if stopping == true:
+			timer += delta * 800
 			if (timer < last_timer) or (timer>= 180 and last_timer < 180):
 				timer = 0
 				moving = false
