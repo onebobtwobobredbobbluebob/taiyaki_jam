@@ -14,6 +14,7 @@ var last_flip: bool = false
 var biting: bool = false
 var after_biting: bool = false
 var step_multiplier: float = 1
+var sprint: float = 1
 
 func _ready() -> void:
 	frame = 3
@@ -61,18 +62,18 @@ func _process(delta: float) -> void:
 			y_scale_vel = -10
 		last_flip = flip_h
 	
-	if Input.is_action_just_pressed("move"):
-		if stopping == false:
-			stopping = true
-		elif moving == false:
-			stopping = false
-			moving = true
+	#if Input.is_action_just_pressed("move"):
+	#	if stopping == false:
+	#		stopping = true
+	#	elif moving == false:
+	#		stopping = false
+	#		moving = true
 	
 		
 	
 	last_timer = timer
 	if moving == true:
-		timer += delta * 800 * step_multiplier
+		timer += delta * 800 * step_multiplier * sprint
 		if stopping == true:
 			if (timer < last_timer) or (timer>= 180 and last_timer < 180):
 				timer = 0

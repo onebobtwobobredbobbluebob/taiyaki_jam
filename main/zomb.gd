@@ -31,6 +31,7 @@ func _process(delta: float) -> void:
 		if item is Bite:
 			if item != bite_box:
 				if not zomb:
+					item.particles()
 					turn_zomb()
 
 func hop():
