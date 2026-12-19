@@ -6,6 +6,8 @@ var zomb: bool = false
 
 var y_vel: float = 0
 var x_vel: float = 0
+var y_vel2: float = 0
+var x_vel2: float = 0
 var target: Vector2
 var bite_box
 
@@ -17,7 +19,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	y_vel = y_vel * 0.7
 	x_vel = x_vel * 0.7
+	y_vel2 = y_vel2 * 0.7
+	x_vel2 = x_vel2 * 0.7
 	position += Vector2(x_vel, y_vel)
+	position += Vector2(x_vel2, y_vel2)
 
 func _process(delta: float) -> void:
 	$Animations.zomb = zomb
