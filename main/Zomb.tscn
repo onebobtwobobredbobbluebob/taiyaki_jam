@@ -74,7 +74,8 @@ height = 130.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_kbwiy"]
 radius = 30.0
 
-[node name="Zomb" type="Area2D" unique_id=951704773]
+[node name="Zomb" type="RigidBody2D" unique_id=1248874493]
+gravity_scale = 0.0
 script = ExtResource("1_7v733")
 
 [node name="Animations" type="AnimatedSprite2D" parent="." unique_id=880244894]
@@ -93,17 +94,26 @@ shape = SubResource("CapsuleShape2D_x6820")
 disabled = true
 debug_color = Color(0.97762734, 0.6783492, 0.91693646, 0.41960785)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1428963838]
+[node name="HurtBox" type="Area2D" parent="." unique_id=1840919722]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1428963838]
 position = Vector2(-1, -70)
 shape = SubResource("CapsuleShape2D_d5n2w")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1327265474]
+visible = false
 position = Vector2(0, -30)
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("6_ew0ll")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=488468449]
+rotation = 1.5707964
+shape = SubResource("CircleShape2D_kbwiy")
+debug_color = Color(1, 0.12156863, 0, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1347278615]
+position = Vector2(0, -30)
 rotation = 1.5707964
 shape = SubResource("CircleShape2D_kbwiy")
 debug_color = Color(1, 0.12156863, 0, 0.41960785)

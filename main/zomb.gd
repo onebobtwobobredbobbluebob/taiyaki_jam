@@ -1,4 +1,4 @@
-extends Area2D
+extends RigidBody2D
 
 class_name Zomb
 
@@ -27,7 +27,7 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	$Animations.zomb = zomb
 	$Animations/Area2D/CollisionShape2D.disabled = $Animations.frame != 2
-	for item in get_overlapping_areas():
+	for item in $HurtBox.get_overlapping_areas():
 		if item is Bite:
 			if item != bite_box:
 				if not zomb:
