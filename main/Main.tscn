@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://ekvt1amehlo"]
 
 [ext_resource type="Script" uid="uid://cwdkmuriko0o8" path="res://main/main.gd" id="1_cmtxc"]
+[ext_resource type="Script" uid="uid://cca7fru065d7j" path="res://main/camera_2d.gd" id="2_5kcm4"]
 [ext_resource type="Script" uid="uid://dkccpq7pn134" path="res://main/node_2d.gd" id="2_wbnyf"]
 
 [node name="Main" type="Node2D" unique_id=1502721829]
 script = ExtResource("1_cmtxc")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1881998933]
+script = ExtResource("2_5kcm4")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1836566881]
 y_sort_enabled = true

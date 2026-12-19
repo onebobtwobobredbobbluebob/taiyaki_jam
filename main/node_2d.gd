@@ -12,11 +12,7 @@ func _ready() -> void:
 		zomb.position.y = randf_range(-Gamestate.CENTER.y, Gamestate.CENTER.y)
 		zombs.append(zomb)
 		add_child(zomb)
-	for i in 10:
-		var guy = GUY.instantiate()
-		guy.position.x = randf_range(-Gamestate.CENTER.x, Gamestate.CENTER.x)
-		guy.position.y = randf_range(-Gamestate.CENTER.y, Gamestate.CENTER.y)
-		add_child(guy)
+	zombs[0].turn_zomb_quiet()
 
 func _process(delta: float) -> void:
 	pass

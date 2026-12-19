@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bkmejbi7t8kwd" path="res://assets/zombiey_bite.png" id="2_x6820"]
 [ext_resource type="Script" uid="uid://cn6iwmsclbmc" path="res://main/animations.gd" id="3_gglxk"]
 [ext_resource type="Texture2D" uid="uid://bbf7oj2q7y63y" path="res://assets/guy_idle.png" id="3_x6820"]
+[ext_resource type="Script" uid="uid://d0ksq4p7dtptd" path="res://main/bite_hitbox.gd" id="5_gglxk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wbnyf"]
 atlas = ExtResource("2_x6820")
@@ -18,6 +19,10 @@ atlas = ExtResource("2_x6820")
 region = Rect2(0, 360, 120, 180)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tv7ag"]
+atlas = ExtResource("2_x6820")
+region = Rect2(0, 540, 120, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gglxk"]
 atlas = ExtResource("2_x6820")
 region = Rect2(0, 540, 120, 180)
 
@@ -37,30 +42,52 @@ animations = [{
 "texture": SubResource("AtlasTexture_tv7ag")
 }],
 "loop": 0,
-"name": &"default",
+"name": &"bite",
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.01,
 "texture": ExtResource("3_x6820")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"guy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.01,
+"texture": SubResource("AtlasTexture_gglxk")
+}],
+"loop": 0,
+"name": &"idle",
 "speed": 5.0
 }]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x6820"]
+radius = 25.0
+height = 95.99999
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d5n2w"]
-radius = 21.0
-height = 98.0
+radius = 35.0
+height = 130.0
 
 [node name="Zomb" type="Area2D" unique_id=951704773]
 script = ExtResource("1_7v733")
 
 [node name="Animations" type="AnimatedSprite2D" parent="." unique_id=880244894]
 sprite_frames = SubResource("SpriteFrames_d5n2w")
+animation = &"guy"
 offset = Vector2(0, -90)
 script = ExtResource("3_gglxk")
 
+[node name="Area2D" type="Area2D" parent="Animations" unique_id=1651494809]
+script = ExtResource("5_gglxk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Area2D" unique_id=710490816]
+position = Vector2(-14, -80)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_x6820")
+disabled = true
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1428963838]
-position = Vector2(0, -51)
+position = Vector2(-1, -70)
 shape = SubResource("CapsuleShape2D_d5n2w")

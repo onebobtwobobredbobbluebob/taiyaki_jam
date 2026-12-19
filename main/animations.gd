@@ -18,6 +18,7 @@ var step_multiplier: float = 1
 func _ready() -> void:
 	frame = 3
 	animation_finished.connect(anim_done)
+	play("guy")
 
 
 func _process(delta: float) -> void:
@@ -33,8 +34,6 @@ func _process(delta: float) -> void:
 			y_scale_vel = -20
 		if frame == 1 and last_frame == 0:
 			y_scale_vel = 6
-	else:
-		play("guy")
 	target_scale_y = lerp(target_scale_y, 1.0, 1 - pow(0.0000000005, delta))
 	target_scale_y = lerp(target_scale_y, 1.0, 1 - pow(0.0000000005, delta))
 
@@ -79,7 +78,7 @@ func _process(delta: float) -> void:
 				timer = 0
 				moving = false
 				if biting:
-					play()
+					play("bite")
 					biting = false
 					after_biting = true
 func anim_done():
