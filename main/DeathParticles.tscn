@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://d4jpfd1uahclm"]
+
+[ext_resource type="Script" uid="uid://c5c734r4xpgff" path="res://main/bite_particles.gd" id="1_lw36p"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_d5n2w"]
+particles_animation = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 4
+particles_anim_loop = false
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_sbueg"]
+load_path = "res://.godot/imported/particle_explosion_big.png-59a5a44223ae80a01f12cc501cd18753.ctex"
+
+[sub_resource type="Gradient" id="Gradient_ti66e"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_sbueg"]
+offsets = PackedFloat32Array(0.007782101, 0.12162162, 0.6225681, 0.9459459, 1)
+colors = PackedColorArray(0.65, 0.09749998, 0, 1, 0.32658502, 0.43, 0.2623, 1, 0.319, 0.58, 0.35380003, 1, 0.04568571, 0.3743717, 0.08951053, 1, 0.2142, 0.34, 0.23097333, 1)
+
+[node name="CPUParticles2D" type="CPUParticles2D" unique_id=1780865958]
+material = SubResource("CanvasItemMaterial_d5n2w")
+emitting = false
+texture = SubResource("CompressedTexture2D_sbueg")
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(-1, 0)
+spread = 180.0
+gravity = Vector2(0, 300)
+initial_velocity_min = 60.0
+initial_velocity_max = 100.0
+damping_min = 5.0
+damping_max = 6.0
+scale_amount_min = 0.1
+scale_amount_max = 0.1
+color_ramp = SubResource("Gradient_ti66e")
+color_initial_ramp = SubResource("Gradient_sbueg")
+anim_offset_max = 1.0
+script = ExtResource("1_lw36p")

@@ -13,8 +13,8 @@ particles_anim_loop = false
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [sub_resource type="Gradient" id="Gradient_1vldf"]
-offsets = PackedFloat32Array(0.007782101, 0.6225681, 0.98832685)
-colors = PackedColorArray(0.65, 0.09749998, 0, 1, 1, 0, 0, 1, 0.91, 0.28816667, 0, 1)
+offsets = PackedFloat32Array(0, 0.2027027, 1)
+colors = PackedColorArray(0.31, 0.046499994, 0, 1, 0.65, 0.09749998, 0, 1, 0.57, 0.266, 0, 1)
 
 [node name="CPUParticles2D" type="CPUParticles2D" unique_id=987895148]
 material = SubResource("CanvasItemMaterial_d5n2w")

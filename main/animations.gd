@@ -72,9 +72,9 @@ func _process(delta: float) -> void:
 		get_parent().hop()
 		step_multiplier = randf_range(0.9, 1.1)
 		if last_flip != flip_h:
-			y_scale_vel = -30
+			y_scale_vel += -30
 		else:
-			y_scale_vel = -10
+			y_scale_vel += -10
 		last_flip = flip_h
 	
 	#if Input.is_action_just_pressed("move"):

@@ -35,7 +35,7 @@ func _process(delta: float) -> void:
 	timer += delta
 	total_timer += delta
 	if timer > goal:
-		spawn(randf_range(1, 1 + total_timer * 0.00001))
+		spawn(randf_range(1, 1 + total_timer * 0.05))
 		timer = 0
 		goal = randf_range(3, 8)
 
@@ -46,7 +46,11 @@ func spawn(amount: int):
 		zomb.position = pos
 		if randf_range(0, 1) > 0.8:
 			zomb.type = 1
-		elif randf_range(0, 1) > 0.9 and Gamestate.score > 4 and total_timer > 20:
+		elif randf_range(0, 1) > 0.1 and Gamestate.score > 4 and total_timer > 20:
+			zomb.type = 2
+		elif randf_range(0, 1) > 0.9 and Gamestate.score > 8 and total_timer > 30:
+			zomb.type = 2
+		elif randf_range(0, 1) > 0.95 and Gamestate.score > 12 and total_timer > 40:
 			zomb.type = 2
 		zombs.append(zomb)
 		add_child(zomb)

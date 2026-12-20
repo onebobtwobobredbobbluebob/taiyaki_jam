@@ -2,6 +2,8 @@ extends RigidBody2D
 
 class_name Zomb
 
+const DEATH_PARTICLES = preload("uid://d4jpfd1uahclm")
+
 var type: int = 0
 
 var zomb: bool = false
@@ -11,6 +13,7 @@ var death: bool = false
 var flee: bool = false
 var timer2: float = 0
 var king: bool = false
+var king_dash: bool = false
 
 var y_vel: float = 0
 var x_vel: float = 0
@@ -79,6 +82,9 @@ func _physics_process(delta: float) -> void:
 	position += Vector2(x_vel2, y_vel2) * delta * 30
 
 func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("move"):
+		if king:
+			king_dash = true
 	$Animations.zomb = zomb
 	$Animations/Area2D/CollisionShape2D.disabled = $Animations.frame != 2
 	$Animations/Area2D2/CollisionShape2D.disabled = $Animations.frame != 2
@@ -115,6 +121,10 @@ func hop():
 	var vect
 	if zomb:
 		vect = position.direction_to(get_global_mouse_position()) * 5 * randf_range(0.9, 1.1)
+		if king_dash:
+			vect = position.direction_to(get_global_mouse_position()) * 50 * randf_range(0.9, 1.1)
+			$Animations.y_scale_vel -= 50
+			king_dash = false
 	else:
 		vect = position.direction_to(target) * speed * randf_range(0.9, 1.1)
 		if type == 2:
@@ -186,6 +196,7 @@ func shot():
 	if king:
 		if Gamestate.real_zombs.size() > 0:
 			Gamestate.real_zombs[0].king = true
-	print("explode")
+	var thing = DEATH_PARTICLES.instantiate()
+	add_sibling(thing)
 	Gamestate.camera.shake += 20
 	queue_free()

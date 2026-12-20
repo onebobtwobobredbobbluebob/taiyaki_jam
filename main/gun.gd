@@ -23,8 +23,8 @@ func _process(delta: float) -> void:
 			scale.x = 1
 
 		
-		if Input.is_action_just_pressed("move"):
-			fire()
+		#if Input.is_action_just_pressed("move"):
+			#fire()
 		$AnimatedSprite2D.rotation += rotation_vel * delta
 		rotation_vel -= delta * 70
 		if $AnimatedSprite2D.rotation <= 0:
