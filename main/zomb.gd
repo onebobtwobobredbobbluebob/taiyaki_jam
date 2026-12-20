@@ -9,6 +9,7 @@ var goal: int = randi_range(0, 1)
 var timer: int = 0
 var death: bool = false
 var flee: bool = false
+var timer2: float = 0
 
 var y_vel: float = 0
 var x_vel: float = 0
@@ -21,16 +22,22 @@ var vision_box
 var vision_box2
 var vision_box3
 var vision_box4
+var hurt_box
 
 
 func _ready() -> void:
-	target.x = randf_range(-Gamestate.CENTER.x, Gamestate.CENTER.x)
-	target.y = randf_range(-Gamestate.CENTER.y, Gamestate.CENTER.y)
+	if type == 2:
+		if Gamestate.real_zombs.size() > 0:
+			target = Gamestate.real_zombs[0].position
+	else:
+		target.x = randf_range(-Gamestate.CENTER.x, Gamestate.CENTER.x)
+		target.y = randf_range(-Gamestate.CENTER.y, Gamestate.CENTER.y)
 	bite_box = $Animations/Area2D
 	vision_box = $Animations/Area2D2
 	vision_box2 = $Animations/Area2D3
 	vision_box3 = $Animations/Area2D4
 	vision_box4 = $Animations/Area2D5
+	hurt_box = $HurtBox
 	if type == 1:
 		$HurtBox.set_collision_mask_value(2, true)
 		$Animations.speed *= 0.8
@@ -39,6 +46,30 @@ func _ready() -> void:
 	
 
 func _physics_process(delta: float) -> void:
+	if type == 2 and not zomb:
+		timer2 += delta
+		if timer2 > 2:
+			timer2 = fmod(timer2, 2)
+			if Gamestate.real_zombs.size() > 0:
+				target = Gamestate.real_zombs[0].position
+			else:
+				type = 3
+				target.x = randf_range(-Gamestate.CENTER.x, Gamestate.CENTER.x)
+				target.y = randf_range(-Gamestate.CENTER.y, Gamestate.CENTER.y)
+				$Animations.stopping = false
+				$Animations.moving = true
+			if position.distance_to(target) > 260:
+				$Animations.stopping = false
+				$Animations.moving = true
+			else:
+				if Gamestate.real_zombs.size() > 0:
+					target = Gamestate.real_zombs[0].position
+				if $Animations.moving == false:
+					$Animations/Sprite2D.fire()
+			$Animations.flip_h = (position.direction_to(target) * speed * randf_range(0.9, 1.1)).x > 0
+		if position.distance_to(target) <= 260 and Gamestate.real_zombs.size() > 0:
+			if $Animations.moving == false:
+				$Animations/Sprite2D.aim(Gamestate.real_zombs[0].position + Vector2(0, -60))
 	y_vel = y_vel * 0.7
 	x_vel = x_vel * 0.7
 	y_vel2 = y_vel2 * 0.7
@@ -85,20 +116,33 @@ func hop():
 		vect = position.direction_to(get_global_mouse_position()) * 5 * randf_range(0.9, 1.1)
 	else:
 		vect = position.direction_to(target) * speed * randf_range(0.9, 1.1)
-		if position.distance_to(target) < 30:
-			if death:
-				queue_free()
-			if type == 2:
+		if type == 2:
+			if Gamestate.real_zombs.size() > 0:
+				target = Gamestate.real_zombs[0].position
+			else:
+				type = 3
 				target.x = randf_range(-Gamestate.CENTER.x, Gamestate.CENTER.x)
 				target.y = randf_range(-Gamestate.CENTER.y, Gamestate.CENTER.y)
-			else:
-				if timer >= goal:
-					target = find_pos()
-					death = true
+			if position.distance_to(target) < 200:
+				$Animations.stopping = true
+			elif position.distance_to(target) > 260:
+				$Animations.stopping = false
+				$Animations.moving = true
+		else:
+			if position.distance_to(target) < 30:
+				if death:
+					queue_free()
+				if type == 2:
+					if Gamestate.real_zombs.size() > 0:
+						target = Gamestate.real_zombs[0].position
 				else:
-					target.x = randf_range(-Gamestate.CENTER.x, Gamestate.CENTER.x)
-					target.y = randf_range(-Gamestate.CENTER.y, Gamestate.CENTER.y)
-					timer += 1
+					if timer >= goal:
+						target = find_pos()
+						death = true
+					else:
+						target.x = randf_range(-Gamestate.CENTER.x, Gamestate.CENTER.x)
+						target.y = randf_range(-Gamestate.CENTER.y, Gamestate.CENTER.y)
+						timer += 1
 	
 	x_vel = vect.x * randf_range(0.9, 1.1)
 	$Animations.flip_h = x_vel > 0
@@ -120,11 +164,20 @@ func turn_flee(from: Vector2):
 		else:
 			$Animations.speed *= 1.29
 			speed *= 3
-		var vect = from.direction_to(global_position)
-		target = position + vect * 2000
+		var vect_to = from.direction_to(global_position)
+		target = position + vect_to * 2000
 		death = true
 
 func turn_zomb_quiet():
 	zomb = true
+	$Animations.moving = true
+	$Animations.stopping = false
 	Gamestate.real_zombs.append(self)
 	$Animations.play("idle")
+
+func shot():
+	$Animations.y_scale_vel = -110
+	Gamestate.real_zombs.remove_at(Gamestate.real_zombs.find(self))
+	print("explode")
+	Gamestate.camera.shake += 20
+	queue_free()

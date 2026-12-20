@@ -14,7 +14,7 @@ func _ready() -> void:
 	orig_offset2 = $AnimatedSprite2D.offset.x
 
 func _process(delta: float) -> void:
-	if get_parent().get_parent().type == 2:
+	if get_parent().get_parent().type == 2 or get_parent().get_parent().type == 3:
 		if get_parent().flip_h:
 			position.x = (orig_x + temp_x) * -1
 			scale.x = -1
@@ -32,17 +32,22 @@ func _process(delta: float) -> void:
 			rotation_vel = 0
 		temp_x = recoil_x
 		recoil_x = lerp(recoil_x, 0.0, 1 - pow(0.0005, delta))
+		rotation  = lerp_angle(rotation, 0.0, 1 - pow(0.0005, delta))
 	else:
 		visible = false
 
 func fire():
+	$Area2D.shoot()
 	rotation_vel = 5
 	recoil_x = 20
+	sin(rotation)
 	get_parent().y_scale_vel = 20
 	if get_parent().flip_h:
-		get_parent().get_parent().x_vel += -10
+		get_parent().get_parent().x_vel += cos(rotation) * -10
+		get_parent().get_parent().y_vel += sin(rotation) * -10
 	else:
-		get_parent().get_parent().x_vel += 10
+		get_parent().get_parent().x_vel += cos(rotation) * 10
+		get_parent().get_parent().y_vel += sin(rotation) * 10
 
 func aim(to: Vector2):
 	rotation = (global_position.angle_to_point(to)) + int(not get_parent().flip_h) * PI

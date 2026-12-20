@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b7xcyspe5k7mu"]
 
 [ext_resource type="Script" uid="uid://dcrt2kyh2rkd6" path="res://main/zomb.gd" id="1_7v733"]
+[ext_resource type="Script" uid="uid://di4cvc3yvi3kp" path="res://main/hurt_box.gd" id="2_klkd7"]
 [ext_resource type="Texture2D" uid="uid://bkmejbi7t8kwd" path="res://assets/zombiey_bite.png" id="2_x6820"]
 [ext_resource type="Script" uid="uid://cn6iwmsclbmc" path="res://main/animations.gd" id="3_gglxk"]
 [ext_resource type="Texture2D" uid="uid://b26kyvh3jhpi8" path="res://assets/craycray_guy_idle.png" id="3_ntiwu"]
@@ -13,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://dtgkdxhc1p5w4" path="res://assets/guy_ak47.png" id="10_4o8uc"]
 [ext_resource type="Script" uid="uid://6l0120pa3m2v" path="res://main/gun.gd" id="11_fc6js"]
 [ext_resource type="Script" uid="uid://b27ndih3apt8x" path="res://main/sight_hitbox.gd" id="11_u5tfx"]
+[ext_resource type="Script" uid="uid://dhwxmmdd0eujm" path="res://main/bullet.gd" id="12_66spj"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d5n2w"]
 radius = 18.0
@@ -113,6 +115,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d5n2w"]
+size = Vector2(5260, 12.00001)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_20you"]
 animations = [{
 "frames": [{
@@ -152,6 +157,7 @@ script = ExtResource("1_7v733")
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=1840919722]
 visible = false
+script = ExtResource("2_klkd7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1428963838]
 position = Vector2(0, -34)
@@ -177,6 +183,16 @@ position = Vector2(-2, -86)
 scale = Vector2(1.0000001, 1.0000001)
 offset = Vector2(-10, -15)
 script = ExtResource("11_fc6js")
+
+[node name="Area2D" type="Area2D" parent="Animations/Sprite2D" unique_id=93419182]
+position = Vector2(2.0000014, 36)
+scale = Vector2(0.9999998, 0.9999998)
+script = ExtResource("12_66spj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Sprite2D/Area2D" unique_id=1702661887]
+position = Vector2(-2669.997, -7.9999237)
+scale = Vector2(0.999999, 0.999999)
+shape = SubResource("RectangleShape2D_d5n2w")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Animations/Sprite2D" unique_id=2113704866]
 position = Vector2(7.999999, 36)
