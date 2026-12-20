@@ -4,6 +4,7 @@ var camera
 var real_zombs: Array[Zomb]
 var score: int = 0
 var cards: Array[bool] = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+var zomb_speed: float = 1
 # 1 is gonna be king dash thingy
 # 2 is gonna be bite-lunge
 # 3 is gonna be faster speed
@@ -39,3 +40,10 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	pass
+
+func _physics_process(delta: float) -> void:
+	var temp_speed: float = 1
+	if cards[2] == true:
+		temp_speed += 0.2
+	
+	zomb_speed = temp_speed

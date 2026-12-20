@@ -89,7 +89,7 @@ func _process(delta: float) -> void:
 	last_timer = timer
 	if moving == true:
 		if zomb:
-			timer += delta * 800 * step_multiplier * sprint
+			timer += delta * 800 * step_multiplier * sprint * Gamestate.zomb_speed
 		else:
 			timer += delta * 800 * step_multiplier * sprint * speed
 		if stopping == true:

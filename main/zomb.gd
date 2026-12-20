@@ -121,7 +121,7 @@ func find_pos() -> Vector2:
 func hop():
 	var vect
 	if zomb:
-		vect = position.direction_to(get_global_mouse_position()) * 5 * randf_range(0.9, 1.1)
+		vect = position.direction_to(get_global_mouse_position()) * 5 * randf_range(0.9, 1.1) * Gamestate.zomb_speed
 		if king_dash:
 			vect = position.direction_to(get_global_mouse_position()) * 50 * randf_range(0.9, 1.1)
 			$Animations.y_scale_vel -= 50
