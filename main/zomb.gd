@@ -123,6 +123,8 @@ func hop():
 	var vect
 	if zomb:
 		vect = position.direction_to(get_global_mouse_position()) * 5 * randf_range(0.9, 1.1) * Gamestate.zomb_speed
+		if king and Gamestate.cards[0] and Gamestate.cards[5]:
+			vect *= 1.4
 		if king_dash:
 			if king_dash_cool or Gamestate.cards[4]:
 				vect = position.direction_to(get_global_mouse_position()) * 40 * randf_range(0.9, 1.1)
@@ -220,6 +222,8 @@ func shot():
 
 func lunge():
 	var vect = position.direction_to(get_global_mouse_position()) * 5 * randf_range(0.9, 1.1) * Gamestate.zomb_speed
+	if Gamestate.cards[6]:
+		vect *= 2
 	x_vel = vect.x * randf_range(0.9, 1.1)
 	$Animations.flip_h = x_vel > 0
 	y_vel = vect.y * randf_range(0.9, 1.1)

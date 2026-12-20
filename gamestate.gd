@@ -14,11 +14,11 @@ var card_desc: Array[String] = [
 	
 	"Dashing ability moves further!", 
 	"Decreases dashing cooldown!", 
-	"Makes there be two dashing zombies instead of one", 
+	"Makes the dashing zombie also walk faster!", 
 	
 	"Lunges further!", 
-	"Bite cooldown decreases!", 
 	"Bigger bite!", 
+	"Quieter bite!", 
 	
 	"Speed boost when changing directions!", 
 	"Even faster zombies!", 

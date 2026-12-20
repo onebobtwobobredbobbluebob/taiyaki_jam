@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bvyah0xtc2olt" path="res://main/cards.gd" id="6_0h8po"]
 [ext_resource type="Script" uid="uid://cxyjxvv2o2xp7" path="res://main/card.gd" id="6_o80qs"]
 [ext_resource type="Texture2D" uid="uid://lmqe0861ylt0" path="res://assets/card.png" id="6_qtrhv"]
+[ext_resource type="Script" uid="uid://bhs4vgpmk5v1k" path="res://main/sprite_2d_2.gd" id="9_bg6xb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_20you"]
 size = Vector2(345, 508)
@@ -104,3 +105,11 @@ theme_override_colors/font_color = Color(0.10388335, 0.23, 0.069000006, 1)
 theme_override_font_sizes/font_size = 24
 text = "weafaweoifweaoifjawj"
 autowrap_mode = 3
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1232260135]
+modulate = Color(0, 0, 0, 0)
+z_index = 1000
+position = Vector2(1.0000305, -8.000015)
+scale = Vector2(1.4055555, 1.4055556)
+texture = ExtResource("2_cmtxc")
+script = ExtResource("9_bg6xb")
