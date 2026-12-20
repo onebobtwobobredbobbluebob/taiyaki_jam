@@ -2,55 +2,122 @@ extends RigidBody2D
 
 class_name Zomb
 
+var type: int = 0
+
 var zomb: bool = false
+var goal: int = randi_range(0, 1)
+var timer: int = 0
+var death: bool = false
+var flee: bool = false
 
 var y_vel: float = 0
 var x_vel: float = 0
 var y_vel2: float = 0
 var x_vel2: float = 0
+var speed: float = randf_range(4.5, 7)
 var target: Vector2
 var bite_box
+var vision_box
+var vision_box2
+var vision_box3
+var vision_box4
+
 
 func _ready() -> void:
 	target.x = randf_range(-Gamestate.CENTER.x, Gamestate.CENTER.x)
 	target.y = randf_range(-Gamestate.CENTER.y, Gamestate.CENTER.y)
 	bite_box = $Animations/Area2D
+	vision_box = $Animations/Area2D2
+	vision_box2 = $Animations/Area2D3
+	vision_box3 = $Animations/Area2D4
+	vision_box4 = $Animations/Area2D5
+	if type == 1:
+		$HurtBox.set_collision_mask_value(2, true)
+		$Animations.speed *= 0.8
+		speed *= 0.8
+	
 
 func _physics_process(delta: float) -> void:
 	y_vel = y_vel * 0.7
 	x_vel = x_vel * 0.7
 	y_vel2 = y_vel2 * 0.7
 	x_vel2 = x_vel2 * 0.7
-	position += Vector2(x_vel, y_vel)
-	position += Vector2(x_vel2, y_vel2)
+	position += Vector2(x_vel, y_vel) * delta * 30
+	position += Vector2(x_vel2, y_vel2) * delta * 30
 
 func _process(delta: float) -> void:
 	$Animations.zomb = zomb
 	$Animations/Area2D/CollisionShape2D.disabled = $Animations.frame != 2
+	$Animations/Area2D2/CollisionShape2D.disabled = $Animations.frame != 2
+	$Animations/Area2D3/CollisionShape2D.disabled = $Animations.frame != 2 or $Animations/Area2D/CPUParticles2D.get_child_count() == 0
+	$Animations/Area2D4/CollisionShape2D.disabled = $Animations.frame != 2
+	$Animations/Area2D5/CollisionShape2D.disabled = not zomb
 	for item in $HurtBox.get_overlapping_areas():
 		if item is Bite:
 			if item != bite_box:
 				if not zomb:
 					item.particles()
 					turn_zomb()
+	if not zomb:
+		for item in $HurtBox.get_overlapping_areas():
+			if item is Vision:
+				if item != vision_box and item != vision_box2 and item != vision_box3 and item != vision_box4:
+					if not zomb:
+						turn_flee(item.global_position)
+
+func find_pos() -> Vector2:
+	var pos
+	var mode: int = randi_range(1, 4)
+	if mode == 1:
+		pos = Vector2(Gamestate.CENTER.x + 80, randf_range(-Gamestate.CENTER.y, Gamestate.CENTER.y))
+	elif mode == 2:
+		pos = Vector2(-(Gamestate.CENTER.x + 80), randf_range(-Gamestate.CENTER.y, Gamestate.CENTER.y))
+	elif mode == 3:
+		pos = Vector2(randf_range(-Gamestate.CENTER.x, Gamestate.CENTER.x), Gamestate.CENTER.y + 80)
+	else:
+		pos = Vector2(randf_range(-Gamestate.CENTER.x, Gamestate.CENTER.x), -(Gamestate.CENTER.y + 80))
+	return pos
 
 func hop():
 	var vect
 	if zomb:
 		vect = position.direction_to(get_global_mouse_position()) * 5 * randf_range(0.9, 1.1)
 	else:
-		vect = position.direction_to(target) * 5 * randf_range(0.9, 1.1)
+		vect = position.direction_to(target) * speed * randf_range(0.9, 1.1)
 		if position.distance_to(target) < 30:
-			target.x = randf_range(-Gamestate.CENTER.x, Gamestate.CENTER.x)
-			target.y = randf_range(-Gamestate.CENTER.y, Gamestate.CENTER.y)
+			if death:
+				queue_free()
+			if timer >= goal:
+				target = find_pos()
+				death = true
+			else:
+				target.x = randf_range(-Gamestate.CENTER.x, Gamestate.CENTER.x)
+				target.y = randf_range(-Gamestate.CENTER.y, Gamestate.CENTER.y)
+				timer += 1
+	
 	x_vel = vect.x * randf_range(0.9, 1.1)
 	$Animations.flip_h = x_vel > 0
 	y_vel = vect.y * randf_range(0.9, 1.1)
 
 func turn_zomb():
 	turn_zomb_quiet()
-	$Animations.y_scale_vel = -70
+	$Animations.y_scale_vel = -140
 	Gamestate.camera.shake += 10
+
+func turn_flee(from: Vector2):
+	if not flee:
+		flee = true
+		$Animations.play("very_scared")
+		$Animations.y_scale_vel = -110
+		if type == 1:
+			$Animations.speed *= 1.40
+			speed *= 5
+		else:
+			$Animations.speed *= 1.29
+			speed *= 3
+		var vect = from.direction_to(global_position)
+		target = position + vect * 2000
+		death = true
 
 func turn_zomb_quiet():
 	zomb = true

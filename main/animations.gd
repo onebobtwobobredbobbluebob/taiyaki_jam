@@ -15,11 +15,15 @@ var biting: bool = false
 var after_biting: bool = false
 var step_multiplier: float = 1
 var sprint: float = 1
+var speed: float = randf_range(0.9, 1.4)
 
 func _ready() -> void:
 	frame = 3
 	animation_finished.connect(anim_done)
-	play("guy")
+	if get_parent().type == 1:
+		play("scared")
+	else:
+		play("guy")
 
 
 func _process(delta: float) -> void:
@@ -39,8 +43,8 @@ func _process(delta: float) -> void:
 	target_scale_y = lerp(target_scale_y, 1.0, 1 - pow(0.0000000005, delta))
 
 	y_scale_vel = lerp(y_scale_vel, 0.0, 1 - pow(0.0000000005, delta))
-	scale.y = target_scale_y
-	scale.x = 2 - scale.y
+	scale.y = target_scale_y * 0.5
+	scale.x = 1 - scale.y
 	last_frame = frame
 	rotation = sin(deg_to_rad(timer)) * 0.08
 	position.y += y_vel * delta
@@ -51,6 +55,7 @@ func _process(delta: float) -> void:
 	else:
 		y_vel += delta * 850
 	if (timer >= 90 and last_timer < 90) or (timer>= 270 and last_timer < 270):
+		position.y = 0
 		y_vel = -80
 	var t = 20
 	if (timer >= t and last_timer < t) or (timer>=  t + 180 and last_timer < t + 180):
@@ -73,7 +78,10 @@ func _process(delta: float) -> void:
 	
 	last_timer = timer
 	if moving == true:
-		timer += delta * 800 * step_multiplier * sprint
+		if zomb:
+			timer += delta * 800 * step_multiplier * sprint
+		else:
+			timer += delta * 800 * step_multiplier * sprint * speed
 		if stopping == true:
 			timer += delta * 800
 			if (timer < last_timer) or (timer>= 180 and last_timer < 180):

@@ -3,13 +3,17 @@ extends Node2D
 var zombs: Array[Zomb]
 const ZOMB = preload("uid://b7xcyspe5k7mu")
 const GUY = preload("uid://i81mlethg6gv")
-
+var timer: float = 0
+var goal: float = 3
+var total_timer: float = 0
 
 func _ready() -> void:
-	for i in 5:
+	for i in 3:
 		var zomb = ZOMB.instantiate()
 		var pos = find_pos()
 		zomb.position = pos
+		if randf_range(0, 1) > 0.8:
+			zomb.type = 1
 		zombs.append(zomb)
 		add_child(zomb)
 	zombs[0].turn_zomb_quiet()
@@ -29,4 +33,19 @@ func find_pos() -> Vector2:
 	return pos
 
 func _process(delta: float) -> void:
-	pass
+	timer += delta
+	total_timer += delta
+	if timer > goal:
+		spawn(randf_range(1, 1 + total_timer * 0.00001))
+		timer = 0
+		goal = randf_range(3, 8)
+
+func spawn(amount: int):
+	for i in amount:
+		var zomb = ZOMB.instantiate()
+		var pos = find_pos()
+		zomb.position = pos
+		if randf_range(0, 1) > 0.8:
+			zomb.type = 1
+		zombs.append(zomb)
+		add_child(zomb)
