@@ -3,7 +3,7 @@ const CENTER = Vector2(640, 360)
 var camera
 var real_zombs: Array[Zomb]
 var score: int = 0
-var cards: Array[bool] = [true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+var cards: Array[bool] = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
 # 1 is gonna be king dash thingy
 # 2 is gonna be bite-lunge
 # 3 is gonna be faster speed

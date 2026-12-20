@@ -14,3 +14,4 @@ func _process(delta: float) -> void:
 		get_parent().choosing_card = false
 		get_parent().resume()
 		card_chosen = false
+		timer = 0

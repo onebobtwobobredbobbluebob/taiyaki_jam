@@ -6,6 +6,7 @@ var target_scale_y: float = 1
 var scale_y: float = 1
 var y_scale_vel: float = 0
 var timer: float = -1
+var index: int
 
 
 func _ready() -> void:
@@ -39,6 +40,7 @@ func enter():
 
 func press():
 	get_parent().card_chosen = true
+	Gamestate.cards[index] = true
 	Gamestate.camera.shake += 10
 	y_scale_vel += -7
 	timer = 7

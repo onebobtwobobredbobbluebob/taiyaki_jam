@@ -29,7 +29,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if get_parent().king:
+	if get_parent().king and Gamestate.cards[0]:
 		if animation == "idle":
 			play("idle_headband")
 		if animation == "bite":
@@ -98,7 +98,7 @@ func _process(delta: float) -> void:
 				timer = 0
 				moving = false
 				if biting:
-					if get_parent().king:
+					if get_parent().king and Gamestate.cards[0]:
 						play("bite_headband")
 					else:
 						play("bite")

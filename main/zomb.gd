@@ -73,6 +73,7 @@ func _physics_process(delta: float) -> void:
 			$Animations.flip_h = (position.direction_to(target) * speed * randf_range(0.9, 1.1)).x > 0
 		if position.distance_to(target) <= 260 and Gamestate.real_zombs.size() > 0:
 			if $Animations.moving == false:
+				$Animations.flip_h = (position.direction_to(Gamestate.real_zombs[0].position) * speed * randf_range(0.9, 1.1)).x > 0
 				$Animations/Sprite2D.aim(Gamestate.real_zombs[0].position + Vector2(0, -60))
 	y_vel = y_vel * 0.7
 	x_vel = x_vel * 0.7
@@ -83,7 +84,7 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("move"):
-		if king:
+		if king and Gamestate.cards[0]:
 			king_dash = true
 	$Animations.zomb = zomb
 	$Animations/Area2D/CollisionShape2D.disabled = $Animations.frame != 2
@@ -186,7 +187,7 @@ func turn_zomb_quiet():
 		$Animations.moving = true
 		$Animations.stopping = false
 		Gamestate.real_zombs.append(self)
-		if king:
+		if king and Gamestate.cards[0]:
 			$Animations.play("idle_headband")
 		else:
 			$Animations.play("idle")
