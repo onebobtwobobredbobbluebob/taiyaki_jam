@@ -24,12 +24,20 @@ func _process(delta: float) -> void:
 			$Node2D2/A.index = 0
 			$Node2D2/B.index = 1
 			$Node2D2/C.index = 2
-		if Gamestate.score > 7 and last_score <= 7:
-			choosing_card = true
 		if Gamestate.score > 11 and last_score <= 11:
 			choosing_card = true
-		if Gamestate.score > 15 and last_score <= 15:
-			choosing_card = true
+			if Gamestate.cards[0]:
+				$Node2D2/A.index = 3
+				$Node2D2/B.index = 4
+				$Node2D2/C.index = 5
+			elif Gamestate.cards[1]:
+				$Node2D2/A.index = 6
+				$Node2D2/B.index = 7
+				$Node2D2/C.index = 8
+			else:
+				$Node2D2/A.index = 9
+				$Node2D2/B.index = 10
+				$Node2D2/C.index = 11
 	last_score = Gamestate.score
 func resume():
 	$Node2D.process_mode = Node.PROCESS_MODE_INHERIT

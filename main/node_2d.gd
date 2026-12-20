@@ -8,6 +8,7 @@ var goal: float = 3
 var total_timer: float = 0
 
 func _ready() -> void:
+	Gamestate.spawner = self
 	for i in 3:
 		var zomb = ZOMB.instantiate()
 		var pos = find_pos()
@@ -52,5 +53,14 @@ func spawn(amount: int):
 			zomb.type = 2
 		elif randf_range(0, 1) > 0.95 and Gamestate.score > 12 and total_timer > 40:
 			zomb.type = 2
+		zombs.append(zomb)
+		add_child(zomb)
+
+func add_zombs_5():
+	for i in 5:
+		var zomb = ZOMB.instantiate()
+		var pos = find_pos()
+		zomb.position = pos
+		zomb.turn_zomb_quiet()
 		zombs.append(zomb)
 		add_child(zomb)

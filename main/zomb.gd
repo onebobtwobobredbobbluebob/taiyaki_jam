@@ -14,6 +14,7 @@ var flee: bool = false
 var timer2: float = 0
 var king: bool = false
 var king_dash: bool = false
+var king_dash_cool: bool = true
 
 var y_vel: float = 0
 var x_vel: float = 0
@@ -123,9 +124,15 @@ func hop():
 	if zomb:
 		vect = position.direction_to(get_global_mouse_position()) * 5 * randf_range(0.9, 1.1) * Gamestate.zomb_speed
 		if king_dash:
-			vect = position.direction_to(get_global_mouse_position()) * 50 * randf_range(0.9, 1.1)
-			$Animations.y_scale_vel -= 50
-			king_dash = false
+			if king_dash_cool or Gamestate.cards[4]:
+				vect = position.direction_to(get_global_mouse_position()) * 40 * randf_range(0.9, 1.1)
+				if Gamestate.cards[3]:
+					vect *= 2
+				$Animations.y_scale_vel -= 50
+				king_dash = false
+				king_dash_cool = false
+		if not king_dash_cool:
+			king_dash_cool = true
 	else:
 		vect = position.direction_to(target) * speed * randf_range(0.9, 1.1)
 		if type == 2:

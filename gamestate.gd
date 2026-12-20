@@ -1,30 +1,28 @@
 extends Node
 const CENTER = Vector2(640, 360)
+var main
 var camera
 var real_zombs: Array[Zomb]
 var score: int = 0
 var cards: Array[bool] = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
 var zomb_speed: float = 1
+var spawner
 var card_desc: Array[String] = [
 	"One specific zombie gains the ability to dash! <Press [Z] to dash>", 
 	"Lunge at the enemies when you bite!", 
 	"Gain a faster walking speed!", 
 	
-	"!", 
-	"!", 
-	"!", 
-	"!", 
-	"!", 
+	"Dashing ability moves further!", 
+	"Decreases dashing cooldown!", 
+	"Makes there be two dashing zombies instead of one", 
 	
-	"!", 
-	"!", 
-	"!", 
-	"!", 
-	"!", 
+	"Lunges further!", 
+	"Bite cooldown decreases!", 
+	"Bigger bite!", 
 	
-	"!", 
-	"!", 
-	"!", 
+	"Speed boost when changing directions!", 
+	"Even faster zombies!", 
+	"+5 Existing zombies!", 
 	"!", 
 	"!", 
 	
@@ -75,5 +73,10 @@ func _physics_process(delta: float) -> void:
 	var temp_speed: float = 1
 	if cards[2] == true:
 		temp_speed += 0.2
+	if cards[10] == true:
+		temp_speed += 0.3
+	if cards[11] == true:
+		spawner.add_zombs_5()
+		cards[11] == false
 	
 	zomb_speed = temp_speed
