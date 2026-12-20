@@ -10,7 +10,17 @@
 [ext_resource type="Texture2D" uid="uid://cproqt13ga3c3" path="res://assets/military_guy_idle.png" id="6_4o8uc"]
 [ext_resource type="Texture2D" uid="uid://pjwbj6iix6wi" path="res://assets/scared_guy_idle.png" id="7_fc6js"]
 [ext_resource type="Texture2D" uid="uid://bfcn1ww5enqfe" path="res://assets/very_scared_guy2_idle.png" id="8_mg5fc"]
+[ext_resource type="Texture2D" uid="uid://dtgkdxhc1p5w4" path="res://assets/guy_ak47.png" id="10_4o8uc"]
+[ext_resource type="Script" uid="uid://6l0120pa3m2v" path="res://main/gun.gd" id="11_fc6js"]
 [ext_resource type="Script" uid="uid://b27ndih3apt8x" path="res://main/sight_hitbox.gd" id="11_u5tfx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d5n2w"]
+radius = 18.0
+height = 64.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ew0ll"]
+radius = 11.0
+height = 28.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wbnyf"]
 atlas = ExtResource("2_x6820")
@@ -103,6 +113,22 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_20you"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_4o8uc")
+}],
+"loop": 1,
+"name": &"ak47",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x6820"]
 radius = 25.0
 height = 95.99999
@@ -119,27 +145,48 @@ radius = 313.49286
 [sub_resource type="CircleShape2D" id="CircleShape2D_4o8uc"]
 radius = 220.0
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d5n2w"]
-radius = 18.0
-height = 64.0
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ew0ll"]
-radius = 11.0
-height = 28.0
-
 [node name="Zomb" type="RigidBody2D" unique_id=1248874493]
 gravity_scale = 0.0
 lock_rotation = true
 script = ExtResource("1_7v733")
 
+[node name="HurtBox" type="Area2D" parent="." unique_id=1840919722]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1428963838]
+position = Vector2(0, -34)
+shape = SubResource("CapsuleShape2D_d5n2w")
+debug_color = Color(0.11030217, 0.52251154, 1, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1347278615]
+visible = false
+position = Vector2(1, -11)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_ew0ll")
+debug_color = Color(1, 0.12156863, 0, 0.41960785)
+
 [node name="Animations" type="AnimatedSprite2D" parent="." unique_id=880244894]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_d5n2w")
-animation = &"very_scared"
+animation = &"military"
 offset = Vector2(0, -90)
 script = ExtResource("3_gglxk")
 
+[node name="Sprite2D" type="Sprite2D" parent="Animations" unique_id=673698287]
+position = Vector2(-2, -86)
+scale = Vector2(1.0000001, 1.0000001)
+offset = Vector2(-10, -15)
+script = ExtResource("11_fc6js")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Animations/Sprite2D" unique_id=2113704866]
+position = Vector2(7.999999, 36)
+scale = Vector2(0.9999998, 0.9999998)
+sprite_frames = SubResource("SpriteFrames_20you")
+animation = &"ak47"
+offset = Vector2(-20, -50)
+
 [node name="Area2D" type="Area2D" parent="Animations" unique_id=1651494809]
+visible = false
 script = ExtResource("5_gglxk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Area2D" unique_id=710490816]
@@ -155,6 +202,7 @@ z_as_relative = false
 position = Vector2(-35, -79)
 
 [node name="Area2D2" type="Area2D" parent="Animations" unique_id=2128242683]
+visible = false
 script = ExtResource("11_u5tfx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Area2D2" unique_id=656441854]
@@ -166,6 +214,7 @@ disabled = true
 debug_color = Color(0.98, 0.96987337, 0.67620003, 0.41960785)
 
 [node name="Area2D3" type="Area2D" parent="Animations" unique_id=135548186]
+visible = false
 script = ExtResource("11_u5tfx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Area2D3" unique_id=729474293]
@@ -177,6 +226,7 @@ disabled = true
 debug_color = Color(0.8976801, 0.5684, 0.98, 0.41960785)
 
 [node name="Area2D4" type="Area2D" parent="Animations" unique_id=1801118905]
+visible = false
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("11_u5tfx")
@@ -190,6 +240,7 @@ disabled = true
 debug_color = Color(0.8976801, 0.5684, 0.98, 0.41960785)
 
 [node name="Area2D5" type="Area2D" parent="Animations" unique_id=1383375999]
+visible = false
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("11_u5tfx")
@@ -201,16 +252,3 @@ scale = Vector2(0.9, 1)
 shape = SubResource("CircleShape2D_4o8uc")
 disabled = true
 debug_color = Color(0.8976801, 0.5684, 0.98, 0.41960785)
-
-[node name="HurtBox" type="Area2D" parent="." unique_id=1840919722]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1428963838]
-position = Vector2(0, -34)
-shape = SubResource("CapsuleShape2D_d5n2w")
-debug_color = Color(0.11030217, 0.52251154, 1, 0.41960785)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1347278615]
-position = Vector2(1, -11)
-rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_ew0ll")
-debug_color = Color(1, 0.12156863, 0, 0.41960785)
