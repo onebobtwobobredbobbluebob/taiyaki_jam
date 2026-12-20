@@ -29,6 +29,14 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if get_parent().king:
+		if animation == "idle":
+			play("idle_headband")
+		if animation == "bite":
+			var current_frame = get_frame()
+			var current_progress = get_frame_progress()
+			play("bite_headband")
+			set_frame_and_progress(current_frame, current_progress)
 	if timer > 360:
 		timer = fmod(timer, 360)
 	if zomb:
@@ -90,7 +98,10 @@ func _process(delta: float) -> void:
 				timer = 0
 				moving = false
 				if biting:
-					play("bite")
+					if get_parent().king:
+						play("bite_headband")
+					else:
+						play("bite")
 					biting = false
 					after_biting = true
 func anim_done():

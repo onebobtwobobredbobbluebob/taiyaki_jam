@@ -2,9 +2,39 @@ extends Node
 const CENTER = Vector2(640, 360)
 var camera
 var real_zombs: Array[Zomb]
+var score: int = 0
+var cards: Array[bool] = [true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+# 1 is gonna be king dash thingy
+# 2 is gonna be bite-lunge
+# 3 is gonna be faster speed
+
+# 4 is gonna be king moves more
+# 5 is gonna be king cooldowns less
+# 6 is gonna be king moves even more
+# 7 is gonna be 2 kings
+# 8 is gonna be everyone lunges a tiny bit depending on how close they are to the king
+
+# 9 is gonna be bite lunge further
+# 10 is gonna be bite cooldown less
+# 11 is gonna be bite lunge even further
+# 12 is gonna be bigger and faster bites
+# 13 is gonna be quieter bites
+
+# 14 is gonna be even faster movement
+# 15 is gonna be speed boost apon changing directions
+# 16 is gonna be even faster movement
+# 17 is gonna be that zombies who just bit someone gets 5 sec speed boost
+# 18 is gonna be EVEN faster movement
+
+# 19 is gonna be +3 existing zombies
+# 20 is gonna be increased resistance to bullets
+# 21 is gonna be ability to use simple firearms
+# 22 is gonna be +5 existing zombies
+# 23 is gonna be +10 existing zombies
+# 24 is gonna be less knockback
 
 func _ready() -> void:
-	pass # Replace with function body.
+	pass
 
 
 func _process(delta: float) -> void:

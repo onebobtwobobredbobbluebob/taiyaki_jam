@@ -14,7 +14,7 @@ func _ready() -> void:
 	orig_offset2 = $AnimatedSprite2D.offset.x
 
 func _process(delta: float) -> void:
-	if get_parent().get_parent().type == 2 or get_parent().get_parent().type == 3:
+	if not get_parent().get_parent().zomb and (get_parent().get_parent().type == 2 or get_parent().get_parent().type == 3):
 		if get_parent().flip_h:
 			position.x = (orig_x + temp_x) * -1
 			scale.x = -1

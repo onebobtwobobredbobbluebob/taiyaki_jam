@@ -10,6 +10,7 @@ var timer: int = 0
 var death: bool = false
 var flee: bool = false
 var timer2: float = 0
+var king: bool = false
 
 var y_vel: float = 0
 var x_vel: float = 0
@@ -170,14 +171,21 @@ func turn_flee(from: Vector2):
 
 func turn_zomb_quiet():
 	zomb = true
+	Gamestate.score += 1
 	$Animations.moving = true
 	$Animations.stopping = false
 	Gamestate.real_zombs.append(self)
-	$Animations.play("idle")
+	if king:
+		$Animations.play("idle_headband")
+	else:
+		$Animations.play("idle")
 
 func shot():
 	$Animations.y_scale_vel = -110
 	Gamestate.real_zombs.remove_at(Gamestate.real_zombs.find(self))
+	if king:
+		if Gamestate.real_zombs.size() > 0:
+			Gamestate.real_zombs[0].king = true
 	print("explode")
 	Gamestate.camera.shake += 20
 	queue_free()

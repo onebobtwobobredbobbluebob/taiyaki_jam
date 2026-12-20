@@ -2,14 +2,23 @@
 
 [ext_resource type="Script" uid="uid://cwdkmuriko0o8" path="res://main/main.gd" id="1_cmtxc"]
 [ext_resource type="Script" uid="uid://cca7fru065d7j" path="res://main/camera_2d.gd" id="2_5kcm4"]
+[ext_resource type="Texture2D" uid="uid://calgmfn8qd3fa" path="res://assets/grassy_bk.png" id="2_cmtxc"]
 [ext_resource type="Script" uid="uid://dkccpq7pn134" path="res://main/node_2d.gd" id="2_wbnyf"]
+[ext_resource type="Script" uid="uid://m0ijl4ilsyfs" path="res://main/node_2d_2.gd" id="4_tv7ag"]
 
 [node name="Main" type="Node2D" unique_id=1502721829]
 script = ExtResource("1_cmtxc")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1669785994]
+scale = Vector2(1.2472222, 1.2472222)
+texture = ExtResource("2_cmtxc")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1881998933]
 script = ExtResource("2_5kcm4")
 
-[node name="Node2D" type="Node2D" parent="." unique_id=1836566881]
+[node name="Node2D2" type="Node2D" parent="." unique_id=813340329]
+script = ExtResource("4_tv7ag")
+
+[node name="Node2D" type="Node2D" parent="Node2D2" unique_id=1836566881]
 y_sort_enabled = true
 script = ExtResource("2_wbnyf")

@@ -14,6 +14,7 @@ func _ready() -> void:
 		zomb.position = pos
 		zombs.append(zomb)
 		add_child(zomb)
+	zombs[0].king = true
 	zombs[0].turn_zomb_quiet()
 	zombs[0].position = Vector2(0, 0)
 
@@ -45,7 +46,7 @@ func spawn(amount: int):
 		zomb.position = pos
 		if randf_range(0, 1) > 0.8:
 			zomb.type = 1
-		elif randf_range(0, 1) > 0.9:
+		elif randf_range(0, 1) > 0.9 and Gamestate.score > 4 and total_timer > 20:
 			zomb.type = 2
 		zombs.append(zomb)
 		add_child(zomb)

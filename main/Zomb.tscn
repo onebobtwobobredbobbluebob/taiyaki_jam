@@ -6,10 +6,14 @@
 [ext_resource type="Script" uid="uid://cn6iwmsclbmc" path="res://main/animations.gd" id="3_gglxk"]
 [ext_resource type="Texture2D" uid="uid://b26kyvh3jhpi8" path="res://assets/craycray_guy_idle.png" id="3_ntiwu"]
 [ext_resource type="Texture2D" uid="uid://bbf7oj2q7y63y" path="res://assets/guy_idle.png" id="3_x6820"]
+[ext_resource type="Texture2D" uid="uid://xojj2wh6dmyi" path="res://assets/zombiey_bite_new_1_headband.png" id="4_l8glu"]
 [ext_resource type="Texture2D" uid="uid://cmg61ru52b8pj" path="res://assets/craycray_guy_idle_2.png" id="4_u5tfx"]
 [ext_resource type="Script" uid="uid://d0ksq4p7dtptd" path="res://main/bite_hitbox.gd" id="5_gglxk"]
+[ext_resource type="Texture2D" uid="uid://buwvuw3nfup3j" path="res://assets/zombiey_bite_2_headband.png" id="5_ti66e"]
 [ext_resource type="Texture2D" uid="uid://cproqt13ga3c3" path="res://assets/military_guy_idle.png" id="6_4o8uc"]
-[ext_resource type="Texture2D" uid="uid://pjwbj6iix6wi" path="res://assets/scared_guy_idle.png" id="7_fc6js"]
+[ext_resource type="Texture2D" uid="uid://boa7j6ksvhk7t" path="res://assets/zombiey_bite_new_3_headband.png" id="6_sbueg"]
+[ext_resource type="Texture2D" uid="uid://c5fs8kwwtf2mw" path="res://assets/zombiey_idle_headband.png" id="7_584yi"]
+[ext_resource type="Texture2D" uid="uid://8mv7sh3ghyjb" path="res://assets/scared_guy_idle_color.png" id="8_klkd7"]
 [ext_resource type="Texture2D" uid="uid://bfcn1ww5enqfe" path="res://assets/very_scared_guy2_idle.png" id="8_mg5fc"]
 [ext_resource type="Texture2D" uid="uid://dtgkdxhc1p5w4" path="res://assets/guy_ak47.png" id="10_4o8uc"]
 [ext_resource type="Script" uid="uid://6l0120pa3m2v" path="res://main/gun.gd" id="11_fc6js"]
@@ -64,6 +68,23 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
+"duration": 0.5,
+"texture": ExtResource("4_l8glu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ti66e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_sbueg")
+}, {
+"duration": 0.01,
+"texture": ExtResource("7_584yi")
+}],
+"loop": 0,
+"name": &"bite_headband",
+"speed": 5.0
+}, {
+"frames": [{
 "duration": 1.0,
 "texture": ExtResource("3_ntiwu")
 }, {
@@ -91,6 +112,14 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
+"duration": 0.01,
+"texture": ExtResource("7_584yi")
+}],
+"loop": 0,
+"name": &"idle_headband",
+"speed": 5.0
+}, {
+"frames": [{
 "duration": 1.0,
 "texture": ExtResource("6_4o8uc")
 }],
@@ -100,7 +129,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("7_fc6js")
+"texture": ExtResource("8_klkd7")
 }],
 "loop": 1,
 "name": &"scared",
@@ -156,7 +185,6 @@ lock_rotation = true
 script = ExtResource("1_7v733")
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=1840919722]
-visible = false
 script = ExtResource("2_klkd7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1428963838]
@@ -165,7 +193,6 @@ shape = SubResource("CapsuleShape2D_d5n2w")
 debug_color = Color(0.11030217, 0.52251154, 1, 0.41960785)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1347278615]
-visible = false
 position = Vector2(1, -11)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_ew0ll")
@@ -174,7 +201,7 @@ debug_color = Color(1, 0.12156863, 0, 0.41960785)
 [node name="Animations" type="AnimatedSprite2D" parent="." unique_id=880244894]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_d5n2w")
-animation = &"military"
+animation = &"idle_headband"
 offset = Vector2(0, -90)
 script = ExtResource("3_gglxk")
 
@@ -202,7 +229,6 @@ animation = &"ak47"
 offset = Vector2(-20, -50)
 
 [node name="Area2D" type="Area2D" parent="Animations" unique_id=1651494809]
-visible = false
 script = ExtResource("5_gglxk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Area2D" unique_id=710490816]
@@ -218,7 +244,6 @@ z_as_relative = false
 position = Vector2(-35, -79)
 
 [node name="Area2D2" type="Area2D" parent="Animations" unique_id=2128242683]
-visible = false
 script = ExtResource("11_u5tfx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Area2D2" unique_id=656441854]
@@ -230,7 +255,6 @@ disabled = true
 debug_color = Color(0.98, 0.96987337, 0.67620003, 0.41960785)
 
 [node name="Area2D3" type="Area2D" parent="Animations" unique_id=135548186]
-visible = false
 script = ExtResource("11_u5tfx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Area2D3" unique_id=729474293]
@@ -242,7 +266,6 @@ disabled = true
 debug_color = Color(0.8976801, 0.5684, 0.98, 0.41960785)
 
 [node name="Area2D4" type="Area2D" parent="Animations" unique_id=1801118905]
-visible = false
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("11_u5tfx")
@@ -256,7 +279,6 @@ disabled = true
 debug_color = Color(0.8976801, 0.5684, 0.98, 0.41960785)
 
 [node name="Area2D5" type="Area2D" parent="Animations" unique_id=1383375999]
-visible = false
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("11_u5tfx")
