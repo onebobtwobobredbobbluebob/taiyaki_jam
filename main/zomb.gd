@@ -159,6 +159,10 @@ func hop():
 	x_vel = vect.x * randf_range(0.9, 1.1)
 	$Animations.flip_h = x_vel > 0
 	y_vel = vect.y * randf_range(0.9, 1.1)
+	
+	if type == 3:
+		if Gamestate.real_zombs.size() > 0:
+			type == 2
 
 func turn_zomb():
 	turn_zomb_quiet()
@@ -187,6 +191,8 @@ func turn_zomb_quiet():
 		$Animations.moving = true
 		$Animations.stopping = false
 		Gamestate.real_zombs.append(self)
+		if Gamestate.real_zombs.size() == 0:
+			king = true
 		if king and Gamestate.cards[0]:
 			$Animations.play("idle_headband")
 		else:
@@ -204,3 +210,10 @@ func shot():
 	add_sibling(thing)
 	Gamestate.camera.shake += 20
 	queue_free()
+
+func lunge():
+	var vect = position.direction_to(get_global_mouse_position()) * 5 * randf_range(0.9, 1.1) * Gamestate.zomb_speed
+	x_vel = vect.x * randf_range(0.9, 1.1)
+	$Animations.flip_h = x_vel > 0
+	y_vel = vect.y * randf_range(0.9, 1.1)
+	

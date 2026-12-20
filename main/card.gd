@@ -14,6 +14,7 @@ func _ready() -> void:
 	mouse_exited.connect(exit)
 
 func _process(delta: float) -> void:
+	$Label.text = Gamestate.card_desc[index]
 	if hovered:
 		scale_thing += 0.6 * delta
 	scale_thing = lerp(scale_thing, 1.0, 1 - pow(0.00005, delta))

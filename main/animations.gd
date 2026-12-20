@@ -48,6 +48,8 @@ func _process(delta: float) -> void:
 		if frame == 2 and last_frame == 1:
 			y_scale_vel = -25
 		if frame == 1 and last_frame == 0:
+			if Gamestate.cards[1]:
+				get_parent().lunge()
 			y_scale_vel = 6
 	target_scale_y = lerp(target_scale_y, 1.0, 1 - pow(0.0000000005, delta))
 	target_scale_y = lerp(target_scale_y, 1.0, 1 - pow(0.0000000005, delta))

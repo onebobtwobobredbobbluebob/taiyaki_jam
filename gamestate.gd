@@ -5,6 +5,36 @@ var real_zombs: Array[Zomb]
 var score: int = 0
 var cards: Array[bool] = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
 var zomb_speed: float = 1
+var card_desc: Array[String] = [
+	"One specific zombie gains the ability to dash! <Press [Z] to dash>", 
+	"Lunge at the enemies when you bite!", 
+	"Gain a faster walking speed!", 
+	
+	"!", 
+	"!", 
+	"!", 
+	"!", 
+	"!", 
+	
+	"!", 
+	"!", 
+	"!", 
+	"!", 
+	"!", 
+	
+	"!", 
+	"!", 
+	"!", 
+	"!", 
+	"!", 
+	
+	"!", 
+	"!", 
+	"!", 
+	"!", 
+	"!", 
+	"!", 
+]
 # 1 is gonna be king dash thingy
 # 2 is gonna be bite-lunge
 # 3 is gonna be faster speed

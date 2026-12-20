@@ -46,6 +46,17 @@ visible = false
 position = Vector2(-0.5, 1)
 shape = SubResource("RectangleShape2D_20you")
 
+[node name="Label" type="Label" parent="Node2D2/Node2D2/A" unique_id=1267594734]
+custom_maximum_size = Vector2(250, -1)
+offset_left = -125.0
+offset_top = -48.0
+offset_right = 125.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.10388335, 0.23, 0.069000006, 1)
+theme_override_font_sizes/font_size = 24
+text = "weafaweoifweaoifjawj"
+autowrap_mode = 3
+
 [node name="B" type="Area2D" parent="Node2D2/Node2D2" unique_id=624583911]
 position = Vector2(0, 60)
 script = ExtResource("6_o80qs")
@@ -59,6 +70,17 @@ visible = false
 position = Vector2(-0.5, 1)
 shape = SubResource("RectangleShape2D_20you")
 
+[node name="Label" type="Label" parent="Node2D2/Node2D2/B" unique_id=1007757764]
+custom_maximum_size = Vector2(250, -1)
+offset_left = -125.0
+offset_top = -48.0
+offset_right = 133.0
+offset_bottom = -14.0
+theme_override_colors/font_color = Color(0.10388335, 0.23, 0.069000006, 1)
+theme_override_font_sizes/font_size = 24
+text = "weafaweoifweaoifjawj"
+autowrap_mode = 3
+
 [node name="C" type="Area2D" parent="Node2D2/Node2D2" unique_id=140263500]
 position = Vector2(400, 60)
 script = ExtResource("6_o80qs")
@@ -71,3 +93,14 @@ texture = ExtResource("6_qtrhv")
 visible = false
 position = Vector2(-0.5, 1)
 shape = SubResource("RectangleShape2D_20you")
+
+[node name="Label" type="Label" parent="Node2D2/Node2D2/C" unique_id=1514008867]
+custom_maximum_size = Vector2(250, -1)
+offset_left = -125.0
+offset_top = -48.0
+offset_right = 133.0
+offset_bottom = -14.0
+theme_override_colors/font_color = Color(0.10388335, 0.23, 0.069000006, 1)
+theme_override_font_sizes/font_size = 24
+text = "weafaweoifweaoifjawj"
+autowrap_mode = 3
