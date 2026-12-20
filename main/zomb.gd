@@ -180,15 +180,17 @@ func turn_flee(from: Vector2):
 		death = true
 
 func turn_zomb_quiet():
-	zomb = true
-	Gamestate.score += 1
-	$Animations.moving = true
-	$Animations.stopping = false
-	Gamestate.real_zombs.append(self)
-	if king:
-		$Animations.play("idle_headband")
-	else:
-		$Animations.play("idle")
+	if zomb == false:
+		zomb = true
+		Gamestate.score += 1
+		$Animations.moving = true
+		$Animations.stopping = false
+		Gamestate.real_zombs.append(self)
+		if king:
+			$Animations.play("idle_headband")
+		else:
+			$Animations.play("idle")
+		print(Gamestate.real_zombs)
 
 func shot():
 	$Animations.y_scale_vel = -110
