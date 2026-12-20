@@ -33,6 +33,10 @@ func _process(delta: float) -> void:
 		temp_x = recoil_x
 		recoil_x = lerp(recoil_x, 0.0, 1 - pow(0.0005, delta))
 		rotation  = lerp_angle(rotation, 0.0, 1 - pow(0.0005, delta))
+		if recoil_x > 10:
+			$AnimatedSprite2D.play("ak47_firing")
+		else:
+			$AnimatedSprite2D.play("ak47")
 	else:
 		visible = false
 

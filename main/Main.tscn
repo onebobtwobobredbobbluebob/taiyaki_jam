@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://calgmfn8qd3fa" path="res://assets/grassy_bk.png" id="2_cmtxc"]
 [ext_resource type="Script" uid="uid://dkccpq7pn134" path="res://main/node_2d.gd" id="2_wbnyf"]
 [ext_resource type="Script" uid="uid://m0ijl4ilsyfs" path="res://main/node_2d_2.gd" id="4_tv7ag"]
+[ext_resource type="Script" uid="uid://bvyah0xtc2olt" path="res://main/cards.gd" id="6_0h8po"]
 [ext_resource type="Script" uid="uid://cxyjxvv2o2xp7" path="res://main/card.gd" id="6_o80qs"]
 [ext_resource type="Texture2D" uid="uid://lmqe0861ylt0" path="res://assets/card.png" id="6_qtrhv"]
 
@@ -29,34 +30,44 @@ y_sort_enabled = true
 script = ExtResource("2_wbnyf")
 
 [node name="Node2D2" type="Node2D" parent="Node2D2" unique_id=806703862]
+z_index = 1000
+script = ExtResource("6_0h8po")
 
 [node name="Area2D" type="Area2D" parent="Node2D2/Node2D2" unique_id=937630219]
 position = Vector2(-400, 60)
 script = ExtResource("6_o80qs")
 
 [node name="Sprite2D" type="Sprite2D" parent="Node2D2/Node2D2/Area2D" unique_id=1183152482]
+modulate = Color(0.80066663, 1, 0.77, 1)
 texture = ExtResource("6_qtrhv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D2/Node2D2/Area2D" unique_id=1610992241]
+visible = false
 position = Vector2(-0.5, 1)
 shape = SubResource("RectangleShape2D_20you")
 
 [node name="Area2D2" type="Area2D" parent="Node2D2/Node2D2" unique_id=624583911]
 position = Vector2(0, 60)
+script = ExtResource("6_o80qs")
 
 [node name="Sprite2D" type="Sprite2D" parent="Node2D2/Node2D2/Area2D2" unique_id=132115356]
+modulate = Color(0.8, 1, 0.76862746, 1)
 texture = ExtResource("6_qtrhv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D2/Node2D2/Area2D2" unique_id=1229659620]
+visible = false
 position = Vector2(-0.5, 1)
 shape = SubResource("RectangleShape2D_20you")
 
 [node name="Area2D3" type="Area2D" parent="Node2D2/Node2D2" unique_id=140263500]
 position = Vector2(400, 60)
+script = ExtResource("6_o80qs")
 
 [node name="Sprite2D" type="Sprite2D" parent="Node2D2/Node2D2/Area2D3" unique_id=417472721]
+modulate = Color(0.8, 1, 0.76862746, 1)
 texture = ExtResource("6_qtrhv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D2/Node2D2/Area2D3" unique_id=1689838699]
+visible = false
 position = Vector2(-0.5, 1)
 shape = SubResource("RectangleShape2D_20you")

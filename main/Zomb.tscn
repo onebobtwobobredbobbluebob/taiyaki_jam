@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://6l0120pa3m2v" path="res://main/gun.gd" id="11_fc6js"]
 [ext_resource type="Script" uid="uid://b27ndih3apt8x" path="res://main/sight_hitbox.gd" id="11_u5tfx"]
 [ext_resource type="Script" uid="uid://dhwxmmdd0eujm" path="res://main/bullet.gd" id="12_66spj"]
+[ext_resource type="Texture2D" uid="uid://ddabdosihis5q" path="res://assets/guy_ak47_firing.png" id="18_ti66e"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d5n2w"]
 radius = 18.0
@@ -157,6 +158,14 @@ animations = [{
 "name": &"ak47",
 "speed": 5.0
 }, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_ti66e")
+}],
+"loop": 1,
+"name": &"ak47_firing",
+"speed": 5.0
+}, {
 "frames": [],
 "loop": 1,
 "name": &"default",
@@ -225,7 +234,7 @@ shape = SubResource("RectangleShape2D_d5n2w")
 position = Vector2(7.999999, 36)
 scale = Vector2(0.9999998, 0.9999998)
 sprite_frames = SubResource("SpriteFrames_20you")
-animation = &"ak47"
+animation = &"ak47_firing"
 offset = Vector2(-20, -50)
 
 [node name="Area2D" type="Area2D" parent="Animations" unique_id=1651494809]

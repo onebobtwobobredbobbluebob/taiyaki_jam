@@ -199,6 +199,7 @@ func shot():
 		if Gamestate.real_zombs.size() > 0:
 			Gamestate.real_zombs[0].king = true
 	var thing = DEATH_PARTICLES.instantiate()
+	thing.position = position
 	add_sibling(thing)
 	Gamestate.camera.shake += 20
 	queue_free()
