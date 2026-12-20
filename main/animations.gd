@@ -22,6 +22,8 @@ func _ready() -> void:
 	animation_finished.connect(anim_done)
 	if get_parent().type == 1:
 		play("scared")
+	elif get_parent().type == 2:
+		play("military")
 	else:
 		play("guy")
 

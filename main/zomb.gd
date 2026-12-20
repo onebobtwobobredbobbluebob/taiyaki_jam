@@ -35,6 +35,7 @@ func _ready() -> void:
 		$HurtBox.set_collision_mask_value(2, true)
 		$Animations.speed *= 0.8
 		speed *= 0.8
+		
 	
 
 func _physics_process(delta: float) -> void:
@@ -58,7 +59,7 @@ func _process(delta: float) -> void:
 				if not zomb:
 					item.particles()
 					turn_zomb()
-	if not zomb:
+	if not zomb and not type == 2:
 		for item in $HurtBox.get_overlapping_areas():
 			if item is Vision:
 				if item != vision_box and item != vision_box2 and item != vision_box3 and item != vision_box4:
@@ -87,13 +88,17 @@ func hop():
 		if position.distance_to(target) < 30:
 			if death:
 				queue_free()
-			if timer >= goal:
-				target = find_pos()
-				death = true
-			else:
+			if type == 2:
 				target.x = randf_range(-Gamestate.CENTER.x, Gamestate.CENTER.x)
 				target.y = randf_range(-Gamestate.CENTER.y, Gamestate.CENTER.y)
-				timer += 1
+			else:
+				if timer >= goal:
+					target = find_pos()
+					death = true
+				else:
+					target.x = randf_range(-Gamestate.CENTER.x, Gamestate.CENTER.x)
+					target.y = randf_range(-Gamestate.CENTER.y, Gamestate.CENTER.y)
+					timer += 1
 	
 	x_vel = vect.x * randf_range(0.9, 1.1)
 	$Animations.flip_h = x_vel > 0
@@ -121,4 +126,5 @@ func turn_flee(from: Vector2):
 
 func turn_zomb_quiet():
 	zomb = true
+	Gamestate.real_zombs.append(self)
 	$Animations.play("idle")

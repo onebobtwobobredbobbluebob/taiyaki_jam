@@ -12,8 +12,6 @@ func _ready() -> void:
 		var zomb = ZOMB.instantiate()
 		var pos = find_pos()
 		zomb.position = pos
-		if randf_range(0, 1) > 0.8:
-			zomb.type = 1
 		zombs.append(zomb)
 		add_child(zomb)
 	zombs[0].turn_zomb_quiet()
@@ -47,5 +45,7 @@ func spawn(amount: int):
 		zomb.position = pos
 		if randf_range(0, 1) > 0.8:
 			zomb.type = 1
+		elif randf_range(0, 1) > 0.9:
+			zomb.type = 2
 		zombs.append(zomb)
 		add_child(zomb)

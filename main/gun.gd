@@ -14,28 +14,35 @@ func _ready() -> void:
 	orig_offset2 = $AnimatedSprite2D.offset.x
 
 func _process(delta: float) -> void:
-	$AnimatedSprite2D.flip_h =  get_parent().flip_h
-	if get_parent().flip_h:
-		position.x = (orig_x + temp_x) * -1
-		scale.x = -1
-	else:
-		position.x = (orig_x + temp_x)
-		scale.x = 1
+	if get_parent().get_parent().type == 2:
+		if get_parent().flip_h:
+			position.x = (orig_x + temp_x) * -1
+			scale.x = -1
+		else:
+			position.x = (orig_x + temp_x)
+			scale.x = 1
 
-	
-	if Input.is_action_just_pressed("move"):
-		fire()
-	$AnimatedSprite2D.rotation += rotation_vel * delta
-	rotation_vel -= delta * 70
-	if $AnimatedSprite2D.rotation <= 0:
-		$AnimatedSprite2D.rotation = 0
-		rotation_vel = 0
-	temp_x += recoil_x * delta
-	recoil_x -= delta * 2000
-	if temp_x <= 0:
-		temp_x = 0
-		recoil_x = 0
+		
+		if Input.is_action_just_pressed("move"):
+			fire()
+		$AnimatedSprite2D.rotation += rotation_vel * delta
+		rotation_vel -= delta * 70
+		if $AnimatedSprite2D.rotation <= 0:
+			$AnimatedSprite2D.rotation = 0
+			rotation_vel = 0
+		temp_x = recoil_x
+		recoil_x = lerp(recoil_x, 0.0, 1 - pow(0.0005, delta))
+	else:
+		visible = false
 
 func fire():
-	rotation_vel = 10
-	recoil_x = 200
+	rotation_vel = 5
+	recoil_x = 20
+	get_parent().y_scale_vel = 20
+	if get_parent().flip_h:
+		get_parent().get_parent().x_vel += -10
+	else:
+		get_parent().get_parent().x_vel += 10
+
+func aim(to: Vector2):
+	rotation = (global_position.angle_to_point(to)) + int(not get_parent().flip_h) * PI
