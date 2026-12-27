@@ -189,16 +189,16 @@ radius = 25.0
 height = 95.99999
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d5n2w"]
-radius = 200.0
+radius = 151.12434
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_u5tfx"]
-radius = 453.65762
+radius = 382.41055
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fc6js"]
-radius = 313.49286
+radius = 280.00714
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4o8uc"]
-radius = 220.0
+radius = 215.63905
 
 [node name="Zomb" type="RigidBody2D" unique_id=1248874493]
 gravity_scale = 0.0
@@ -278,7 +278,7 @@ script = ExtResource("11_u5tfx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Area2D2" unique_id=656441854]
 modulate = Color(1, 1, 1, 0.19607843)
-position = Vector2(-24, -80)
+position = Vector2(-70, -80)
 rotation = 1.5707964
 scale = Vector2(0.9, 1)
 shape = SubResource("CircleShape2D_d5n2w")
@@ -290,7 +290,7 @@ script = ExtResource("11_u5tfx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Area2D3" unique_id=729474293]
 modulate = Color(1, 1, 1, 0.19607843)
-position = Vector2(-24, -80)
+position = Vector2(-126, -80)
 rotation = 1.5707964
 scale = Vector2(0.9, 1)
 shape = SubResource("CircleShape2D_u5tfx")
@@ -304,7 +304,7 @@ script = ExtResource("11_u5tfx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Area2D4" unique_id=990229244]
 modulate = Color(1, 1, 1, 0.19607843)
-position = Vector2(-24, -80)
+position = Vector2(-98, -80)
 rotation = 1.5707964
 scale = Vector2(0.9, 1)
 shape = SubResource("CircleShape2D_fc6js")
@@ -318,7 +318,7 @@ script = ExtResource("11_u5tfx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Area2D5" unique_id=601403497]
 modulate = Color(1, 1, 1, 0.19607843)
-position = Vector2(-24, -80)
+position = Vector2(-88, -80)
 rotation = 1.5707964
 scale = Vector2(0.9, 1)
 shape = SubResource("CircleShape2D_4o8uc")
@@ -332,3 +332,13 @@ scale = Vector2(0.21875001, 0.1015625)
 texture = ExtResource("21_sbueg")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=723297312]
+
+[node name="Label" type="Label" parent="." unique_id=1593859409]
+offset_left = -8.0
+offset_top = -71.0
+offset_right = 35.0
+offset_bottom = -29.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 6
+text = "-1"

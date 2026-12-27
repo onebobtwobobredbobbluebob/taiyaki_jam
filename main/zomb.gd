@@ -17,7 +17,7 @@ var flee: bool = false
 var timer2: float = 0
 var king: bool = false
 var king_dash: bool = false
-var king_dash_cool: bool = true
+var king_dash_cool: int = 0
 
 var y_vel: float = 0
 var x_vel: float = 0
@@ -132,15 +132,19 @@ func hop():
 		if king and Gamestate.cards[0] and Gamestate.cards[5]:
 			vect *= 1.8
 		if king_dash:
-			if king_dash_cool or Gamestate.cards[4]:
+			if king_dash_cool <= 0 or (Gamestate.cards[4] and king_dash_cool <= 3):
 				vect = position.direction_to(get_global_mouse_position()) * 40 * randf_range(0.7, 0.8)
 				if Gamestate.cards[3]:
 					vect *= 2
 				$Animations.y_scale_vel -= 50
 				king_dash = false
-				king_dash_cool = false
-		if not king_dash_cool:
-			king_dash_cool = true
+				king_dash_cool = 4
+		if not king_dash_cool <= 0:
+			if king_dash:
+				$Animations.y_scale_vel -= 20
+
+				king_dash = false
+			king_dash_cool -= 1
 	else:
 		vect = position.direction_to(target) * speed * randf_range(0.7, 0.8)
 		if type == 2:
@@ -207,11 +211,14 @@ func turn_flee(from: Vector2):
 		death = true
 
 func turn_zomb_quiet():
+	$Label.text = str(Gamestate.zomb_id)
+	Gamestate.zomb_id += 1
 	if zomb == false:
 		zomb = true
 		Gamestate.score += 1
 		$Animations.moving = true
 		$Animations.stopping = false
+		print("new zomb! " + "old count: " + str(Gamestate.real_zombs.size()) + " id: " + $Label.text)
 		Gamestate.real_zombs.append(self)
 		if Gamestate.real_zombs.size() == 0:
 			king = true
@@ -219,11 +226,13 @@ func turn_zomb_quiet():
 			$Animations.play("idle_headband")
 		else:
 			$Animations.play("idle")
-		print(Gamestate.real_zombs)
-
+		print("new count: " + str(Gamestate.real_zombs.size()))
+	
 func shot(from: Vector2):
 	$Animations.y_scale_vel = -110
+	print("shot! " + "old count: " + str(Gamestate.real_zombs.size()) + " id: " + $Label.text)
 	Gamestate.real_zombs.remove_at(Gamestate.real_zombs.find(self))
+	print("new count: " + str(Gamestate.real_zombs.size()))
 	if king:
 		if Gamestate.real_zombs.size() > 0:
 			Gamestate.real_zombs[0].king = true
