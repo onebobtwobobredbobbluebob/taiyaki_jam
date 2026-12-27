@@ -53,8 +53,8 @@ func spawn(amount: int):
 			zomb.type = 2
 		elif randf_range(0, 1) > 0.8 and Gamestate.score > 12 and total_timer > 40:
 			zomb.type = 2
-		#elif randf_range(0, 1) > 0.8 and Gamestate.score > 10 and total_timer > 40:
-			#zomb.type = 4 #grenade peeps
+		elif randf_range(0, 1) > 0.1 and Gamestate.score > 0 and total_timer > 0:
+			zomb.type = 4 #craycray peeps
 		zombs.append(zomb)
 		add_child(zomb)
 

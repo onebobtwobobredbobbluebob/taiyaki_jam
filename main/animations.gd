@@ -24,6 +24,8 @@ func _ready() -> void:
 		play("scared")
 	elif get_parent().type == 2:
 		play("military")
+	elif get_parent().type == 4:
+		play("cray")
 	else:
 		play("guy")
 

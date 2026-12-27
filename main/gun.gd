@@ -7,6 +7,7 @@ var temp_x: float = 0
 var orig_x2: float
 var orig_offset: float
 var orig_offset2: float
+var fire_timer = 10
 
 func _ready() -> void:
 	orig_x2 = $AnimatedSprite2D.position.x
@@ -37,10 +38,18 @@ func _process(delta: float) -> void:
 			$AnimatedSprite2D.play("ak47_firing")
 		else:
 			$AnimatedSprite2D.play("ak47")
+		if fire_timer < 5 and fire_timer > 0:
+			fire_timer -= delta
+		elif fire_timer <= 0:
+			acc_fire()
+			fire_timer = 10
 	else:
 		visible = false
 
 func fire():
+	fire_timer = 0.4
+
+func acc_fire():
 	$Area2D.shoot()
 	rotation_vel = 5
 	recoil_x = 20

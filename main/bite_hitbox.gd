@@ -19,8 +19,8 @@ func _process(delta: float) -> void:
 		$CollisionShape2D.position.x = orig_x
 		$CPUParticles2D.position.x = orig_x2
 	if Gamestate.cards[7]:
-		$CollisionShape2D.radius = 30
-		$CollisionShape2D.height = 140
+		$CollisionShape2D.radius = 40
+		$CollisionShape2D.height = 150
 
 func particles():
 	var thing = BITE_PARTICLES.instantiate()

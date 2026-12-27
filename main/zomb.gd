@@ -7,7 +7,6 @@ const SHOT_PARTICLE = preload("uid://che8ktlqar0fm")
 const DEATH = preload("uid://dymjxssw1hvmp")
 const DASH_PARTICLE = preload("uid://dxda05nnbrw4x")
 
-
 var type: int = 0
 
 var zomb: bool = false
@@ -41,6 +40,9 @@ func _ready() -> void:
 	if type == 2:
 		if Gamestate.real_zombs.size() > 0:
 			target = Gamestate.real_zombs[0].position
+	elif type == 4:
+		if Gamestate.real_zombs.size() > 0:
+			target = Gamestate.real_zombs[-1].position
 	else:
 		target.x = randf_range(-Gamestate.CENTER.x, Gamestate.CENTER.x)
 		target.y = randf_range(-Gamestate.CENTER.y, Gamestate.CENTER.y)
@@ -90,6 +92,8 @@ func _physics_process(delta: float) -> void:
 				peudo_aim = position + Vector2(-999, -60)
 		real_aim = lerp(real_aim, peudo_aim, 1 - pow(0.05, delta))
 		$Animations/Sprite2D.aim(real_aim)
+	
+	
 	y_vel = y_vel * 0.9
 	x_vel = x_vel * 0.9
 	y_vel2 = y_vel2 * 0.9
@@ -116,7 +120,7 @@ func _process(delta: float) -> void:
 				if not zomb:
 					item.particles()
 					turn_zomb()
-	if not zomb and not type == 2:
+	if not zomb and not type == 2 and not type == 4:
 		for item in $HurtBox.get_overlapping_areas():
 			if item is Vision:
 				if item != vision_box and item != vision_box2 and item != vision_box3 and item != vision_box4:
@@ -171,6 +175,15 @@ func hop():
 			elif position.distance_to(target) > 260:
 				$Animations.stopping = false
 				$Animations.moving = true
+		elif type == 4:
+			if Gamestate.real_zombs.size() > 0:
+				target = Gamestate.real_zombs[-1].position
+			else:
+				type = 3
+				target.x = randf_range(-Gamestate.CENTER.x, Gamestate.CENTER.x)
+				target.y = randf_range(-Gamestate.CENTER.y, Gamestate.CENTER.y)
+			if position.distance_to(target) < 200:
+				vect *= 1.8
 		else:
 			if position.distance_to(target) < 30:
 				if death:
@@ -193,7 +206,7 @@ func hop():
 	
 	if type == 3:
 		if Gamestate.real_zombs.size() > 0:
-			type == 2
+			type = 2
 
 func turn_zomb():
 	turn_zomb_quiet()
@@ -244,7 +257,7 @@ func turn_zomb_quiet():
 		else:
 			$Animations.play("idle")
 		#print("new count: " + str(Gamestate.real_zombs.size()))
-	
+
 func shot(from: Vector2):
 	if not shoot:
 		shoot = true
@@ -286,4 +299,7 @@ func lunge():
 	x_vel = vect.x * randf_range(0.9, 1.1)
 	$Animations.flip_h = x_vel > 0
 	y_vel = vect.y * randf_range(0.9, 1.1)
-	
+
+func explode():
+	if type == 4 and not zomb:
+		queue_free()

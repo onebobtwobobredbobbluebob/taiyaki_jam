@@ -229,7 +229,8 @@ debug_color = Color(1, 0.12156863, 0, 0.41960785)
 [node name="Animations" type="AnimatedSprite2D" parent="." unique_id=880244894]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_d5n2w")
-animation = &"very_scared_blue"
+animation = &"cray"
+frame_progress = 0.89393735
 offset = Vector2(0, -90)
 script = ExtResource("3_gglxk")
 
@@ -318,7 +319,7 @@ script = ExtResource("11_u5tfx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Area2D5" unique_id=601403497]
 modulate = Color(1, 1, 1, 0.19607843)
-position = Vector2(-88, -80)
+position = Vector2(-82, -80)
 rotation = 1.5707964
 scale = Vector2(0.9, 1)
 shape = SubResource("CircleShape2D_4o8uc")
