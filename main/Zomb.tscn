@@ -334,6 +334,7 @@ texture = ExtResource("21_sbueg")
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=723297312]
 
 [node name="Label" type="Label" parent="." unique_id=1593859409]
+visible = false
 offset_left = -8.0
 offset_top = -71.0
 offset_right = 35.0

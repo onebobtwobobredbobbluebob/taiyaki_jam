@@ -5,6 +5,7 @@ class_name Zomb
 const DEATH_PARTICLES = preload("uid://d4jpfd1uahclm")
 const SHOT_PARTICLE = preload("uid://che8ktlqar0fm")
 const DEATH = preload("uid://dymjxssw1hvmp")
+const DASH_PARTICLE = preload("uid://dxda05nnbrw4x")
 
 
 var type: int = 0
@@ -18,6 +19,7 @@ var timer2: float = 0
 var king: bool = false
 var king_dash: bool = false
 var king_dash_cool: int = 0
+var shoot: bool = false
 
 var y_vel: float = 0
 var x_vel: float = 0
@@ -137,12 +139,13 @@ func hop():
 				if Gamestate.cards[3]:
 					vect *= 2
 				$Animations.y_scale_vel -= 50
+				var particles = DASH_PARTICLE.instantiate()
+				add_child(particles)
 				king_dash = false
 				king_dash_cool = 4
 		if not king_dash_cool <= 0:
 			if king_dash:
-				$Animations.y_scale_vel -= 20
-
+				$Animations.y_scale_vel -= 10
 				king_dash = false
 			king_dash_cool -= 1
 	else:
@@ -218,7 +221,7 @@ func turn_zomb_quiet():
 		Gamestate.score += 1
 		$Animations.moving = true
 		$Animations.stopping = false
-		print("new zomb! " + "old count: " + str(Gamestate.real_zombs.size()) + " id: " + $Label.text)
+		#print("new zomb! " + "old count: " + str(Gamestate.real_zombs.size()) + " id: " + $Label.text)
 		Gamestate.real_zombs.append(self)
 		if Gamestate.real_zombs.size() == 0:
 			king = true
@@ -226,38 +229,40 @@ func turn_zomb_quiet():
 			$Animations.play("idle_headband")
 		else:
 			$Animations.play("idle")
-		print("new count: " + str(Gamestate.real_zombs.size()))
+		#print("new count: " + str(Gamestate.real_zombs.size()))
 	
 func shot(from: Vector2):
-	$Animations.y_scale_vel = -110
-	print("shot! " + "old count: " + str(Gamestate.real_zombs.size()) + " id: " + $Label.text)
-	Gamestate.real_zombs.remove_at(Gamestate.real_zombs.find(self))
-	print("new count: " + str(Gamestate.real_zombs.size()))
-	if king:
-		if Gamestate.real_zombs.size() > 0:
-			Gamestate.real_zombs[0].king = true
-	var thing = DEATH_PARTICLES.instantiate()
-	thing.position = position
-	add_sibling(thing)
-	
-	Gamestate.camera.shake += 20
-	
-	var other_thing = SHOT_PARTICLE.instantiate()
-	other_thing.position = position
-	other_thing.position.y += -37
-	$AudioStreamPlayer2D.pitch_scale = randf_range(0.8, 1.2)
-	$AudioStreamPlayer2D.play()
-	other_thing.direction = global_position - from
-	add_sibling(other_thing)
-	
-	var ghost = DEATH.instantiate()
-	ghost.position = position
-	if king and Gamestate.cards[0]:
-		ghost.type = 2
-	else:
-		ghost.type = 1
-	add_sibling(ghost)
-	queue_free()
+	if not shoot:
+		shoot = true
+		$Animations.y_scale_vel = -110
+		#print("shot! " + "old count: " + str(Gamestate.real_zombs.size()) + " id: " + $Label.text)
+		Gamestate.real_zombs.remove_at(Gamestate.real_zombs.find(self))
+		#print("new count: " + str(Gamestate.real_zombs.size()))
+		if king:
+			if Gamestate.real_zombs.size() > 0:
+				Gamestate.real_zombs[0].king = true
+		var thing = DEATH_PARTICLES.instantiate()
+		thing.position = position
+		add_sibling(thing)
+		
+		Gamestate.camera.shake += 20
+		
+		var other_thing = SHOT_PARTICLE.instantiate()
+		other_thing.position = position
+		other_thing.position.y += -37
+		$AudioStreamPlayer2D.pitch_scale = randf_range(0.8, 1.2)
+		$AudioStreamPlayer2D.play()
+		other_thing.direction = global_position - from
+		add_sibling(other_thing)
+		
+		var ghost = DEATH.instantiate()
+		ghost.position = position
+		if king and Gamestate.cards[0]:
+			ghost.type = 2
+		else:
+			ghost.type = 1
+		add_sibling(ghost)
+		queue_free()
 
 func lunge():
 	var vect = position.direction_to(get_global_mouse_position()) * 5 * randf_range(0.9, 1.1) * Gamestate.zomb_speed
