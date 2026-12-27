@@ -76,10 +76,10 @@ func _physics_process(delta: float) -> void:
 			if $Animations.moving == false:
 				$Animations.flip_h = (position.direction_to(Gamestate.real_zombs[0].position) * speed * randf_range(0.9, 1.1)).x > 0
 				$Animations/Sprite2D.aim(Gamestate.real_zombs[0].position + Vector2(0, -60))
-	y_vel = y_vel * 0.7
-	x_vel = x_vel * 0.7
-	y_vel2 = y_vel2 * 0.7
-	x_vel2 = x_vel2 * 0.7
+	y_vel = y_vel * 0.9
+	x_vel = x_vel * 0.9
+	y_vel2 = y_vel2 * 0.9
+	x_vel2 = x_vel2 * 0.9
 	position += Vector2(x_vel, y_vel) * delta * 30
 	position += Vector2(x_vel2, y_vel2) * delta * 30
 
@@ -87,6 +87,9 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("move"):
 		if king and Gamestate.cards[0]:
 			king_dash = true
+	$Sprite2D2.flipped = $Animations.flip_h
+	$Sprite2D2.position.x = $Animations.rotation_degrees * 0.2
+	$Sprite2D2.scale_factor = 0.56 + 0.02 * $Animations.position.y
 	$Animations.zomb = zomb
 	$Animations/Area2D/CollisionShape2D.disabled = $Animations.frame != 2
 	$Animations/Area2D2/CollisionShape2D.disabled = $Animations.frame != 2
@@ -122,12 +125,12 @@ func find_pos() -> Vector2:
 func hop():
 	var vect
 	if zomb:
-		vect = position.direction_to(get_global_mouse_position()) * 5 * randf_range(0.9, 1.1) * Gamestate.zomb_speed
+		vect = position.direction_to(get_global_mouse_position()) * 5 * randf_range(0.7, 0.8) * Gamestate.zomb_speed
 		if king and Gamestate.cards[0] and Gamestate.cards[5]:
 			vect *= 1.4
 		if king_dash:
 			if king_dash_cool or Gamestate.cards[4]:
-				vect = position.direction_to(get_global_mouse_position()) * 40 * randf_range(0.9, 1.1)
+				vect = position.direction_to(get_global_mouse_position()) * 40 * randf_range(0.7, 0.8)
 				if Gamestate.cards[3]:
 					vect *= 2
 				$Animations.y_scale_vel -= 50
@@ -136,7 +139,7 @@ func hop():
 		if not king_dash_cool:
 			king_dash_cool = true
 	else:
-		vect = position.direction_to(target) * speed * randf_range(0.9, 1.1)
+		vect = position.direction_to(target) * speed * randf_range(0.7, 0.8)
 		if type == 2:
 			if Gamestate.real_zombs.size() > 0:
 				target = Gamestate.real_zombs[0].position
@@ -181,7 +184,10 @@ func turn_zomb():
 func turn_flee(from: Vector2):
 	if not flee:
 		flee = true
-		$Animations.play("very_scared")
+		if type == 1:
+			$Animations.play("very_scared_blue")
+		else:
+			$Animations.play("very_scared")
 		$Animations.y_scale_vel = -110
 		if type == 1:
 			$Animations.speed *= 1.40

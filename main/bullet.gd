@@ -18,4 +18,4 @@ func shoot():
 						min_dist = global_position.distance_to(item.global_position)
 						mininum = item
 	if mininum != null:
-		mininum.get_parent().shot()
+		mininum.get_parent().shot(global_position)
