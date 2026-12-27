@@ -3,13 +3,16 @@
 [ext_resource type="Script" uid="uid://cwdkmuriko0o8" path="res://main/main.gd" id="1_cmtxc"]
 [ext_resource type="Script" uid="uid://cca7fru065d7j" path="res://main/camera_2d.gd" id="2_5kcm4"]
 [ext_resource type="Texture2D" uid="uid://calgmfn8qd3fa" path="res://assets/grassy_bk.png" id="2_cmtxc"]
-[ext_resource type="PackedScene" uid="uid://8r2vtcliq15v" path="res://main/world.tscn" id="4_qtrhv"]
+[ext_resource type="Script" uid="uid://cmp7t7tsorjta" path="res://main/title.gd" id="6_m4geg"]
 [ext_resource type="Texture2D" uid="uid://m20vjfqg28t1" path="res://assets/zomb.png" id="6_o80qs"]
-[ext_resource type="Texture2D" uid="uid://dywof1jvcdpbt" path="res://assets/zomb_start.png" id="7_7a1mn"]
+[ext_resource type="Script" uid="uid://rmeo541y4n4e" path="res://main/title_text.gd" id="7_7a1mn"]
 [ext_resource type="BitMap" uid="uid://bxoeo6n16k60d" path="res://assets/zomb_start - Copy.png" id="8_m4geg"]
 [ext_resource type="Script" uid="uid://dmp7mkqjjgnm8" path="res://main/texture_button.gd" id="9_8bq6g"]
 [ext_resource type="Script" uid="uid://bhs4vgpmk5v1k" path="res://main/sprite_2d_2.gd" id="9_bg6xb"]
 [ext_resource type="Texture2D" uid="uid://dlbc3qbia32si" path="res://assets/zomb_other.png" id="10_50616"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7a1mn"]
+load_path = "res://.godot/imported/zomb_start.png-cff8204908fd512d6d1b26e25aeadae3.ctex"
 
 [node name="Main" type="Node2D" unique_id=1502721829]
 script = ExtResource("1_cmtxc")
@@ -21,9 +24,6 @@ texture = ExtResource("2_cmtxc")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1881998933]
 script = ExtResource("2_5kcm4")
 
-[node name="World" parent="." unique_id=1090299802 instance=ExtResource("4_qtrhv")]
-visible = false
-
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1232260135]
 modulate = Color(0, 0, 0, 0)
 z_index = 1000
@@ -34,9 +34,11 @@ script = ExtResource("9_bg6xb")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=107435301]
 z_index = 201
+script = ExtResource("6_m4geg")
 
 [node name="Sprite2D3" type="Sprite2D" parent="Node2D" unique_id=1981489577]
 texture = ExtResource("6_o80qs")
+script = ExtResource("7_7a1mn")
 
 [node name="TextureButton" type="TextureButton" parent="Node2D" unique_id=1236133067]
 offset_left = -654.0
@@ -44,10 +46,9 @@ offset_top = -360.0
 offset_right = 626.0
 offset_bottom = 360.0
 pivot_offset = Vector2(654, 514)
-texture_normal = ExtResource("7_7a1mn")
+texture_normal = SubResource("CompressedTexture2D_7a1mn")
 texture_click_mask = ExtResource("8_m4geg")
 script = ExtResource("9_8bq6g")
-normal_scale = 1.0
 
 [node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=865259164]
 position = Vector2(-14, 0)

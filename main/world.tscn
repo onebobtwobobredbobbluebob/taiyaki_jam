@@ -19,6 +19,7 @@ y_sort_enabled = true
 script = ExtResource("2_gqj08")
 
 [node name="Node2D2" type="Node2D" parent="." unique_id=1979642580]
+modulate = Color(1, 1, 1, 0)
 z_index = 200
 script = ExtResource("3_u80n0")
 
