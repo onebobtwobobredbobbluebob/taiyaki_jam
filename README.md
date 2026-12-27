@@ -2,6 +2,10 @@
 
 made initially for the taiyaki game jam, but could not get entered bc of some technical issues :(
 
+this game is a reversal of a normal zombie survival game
+
+in this game, YOU are the zombie horde, and you try to expand it
+
 <img width="1365" height="800" alt="image" src="https://github.com/user-attachments/assets/31bb95cf-d586-4f42-b80c-4498f9dc2735" />
 
 the goal is to infect as many people as possible to add them into your zombie horde!
