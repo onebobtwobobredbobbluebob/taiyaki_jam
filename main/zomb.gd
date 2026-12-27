@@ -3,6 +3,8 @@ extends RigidBody2D
 class_name Zomb
 
 const DEATH_PARTICLES = preload("uid://d4jpfd1uahclm")
+const SHOT_PARTICLE = preload("uid://che8ktlqar0fm")
+
 
 var type: int = 0
 
@@ -224,9 +226,11 @@ func shot(from: Vector2):
 	thing.position = position
 	add_sibling(thing)
 	Gamestate.camera.shake += 20
-	
-	
-	
+	var other_thing = SHOT_PARTICLE.instantiate()
+	other_thing.position = position
+	other_thing.position.y = -37.0
+	other_thing.direction = global_position - from
+	add_sibling(other_thing)
 	queue_free()
 
 func lunge():

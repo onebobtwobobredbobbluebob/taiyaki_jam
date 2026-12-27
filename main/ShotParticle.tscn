@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://che8ktlqar0fm"]
+
+[ext_resource type="Texture2D" uid="uid://qre6c70vm508" path="res://assets/particle_explosion_big.png" id="1_cr3xy"]
+[ext_resource type="Script" uid="uid://c5c734r4xpgff" path="res://main/bite_particles.gd" id="2_h5mbq"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_d5n2w"]
+particles_animation = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 4
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_20you"]
+offsets = PackedFloat32Array(0, 0.7379913, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.91266376, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_bkkgt"]
+offsets = PackedFloat32Array(0, 0.47598255, 0.6069869, 1)
+colors = PackedColorArray(1, 0, 0, 1, 1, 0.6058333, 0.45, 1, 1, 0.27234706, 0.20229356, 1, 1, 0.40000004, 0, 1)
+
+[node name="CPUParticles2D" type="CPUParticles2D" unique_id=1587785918]
+material = SubResource("CanvasItemMaterial_d5n2w")
+emitting = false
+amount = 20
+texture = ExtResource("1_cr3xy")
+lifetime = 6.0
+one_shot = true
+preprocess = 1.0
+speed_scale = 19.33
+explosiveness = 0.9
+spread = 5.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 60.0
+damping_min = 50.0
+damping_max = 50.0
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 0.1
+scale_amount_max = 0.1
+color = Color(1, 1, 1, 0.78431374)
+color_ramp = SubResource("Gradient_20you")
+color_initial_ramp = SubResource("Gradient_bkkgt")
+anim_offset_max = 1.0
+script = ExtResource("2_h5mbq")
