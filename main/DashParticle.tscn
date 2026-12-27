@@ -10,7 +10,7 @@ particles_anim_v_frames = 4
 particles_anim_loop = false
 
 [sub_resource type="Gradient" id="Gradient_1vldf"]
-offsets = PackedFloat32Array(0, 0.10526316, 0.6315789, 0.80701756, 1)
+offsets = PackedFloat32Array(0, 0.10526316, 0.4502924, 0.57894737, 1)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.9869106, 1, 1, 1, 0.90361446, 1, 1, 1, 0)
 
 [sub_resource type="Gradient" id="Gradient_6ituw"]
@@ -23,7 +23,7 @@ emitting = false
 amount = 10
 texture = ExtResource("1_k5i5k")
 one_shot = true
-explosiveness = 0.3
+explosiveness = 0.5
 emission_shape = 1
 emission_sphere_radius = 15.0
 spread = 180.0

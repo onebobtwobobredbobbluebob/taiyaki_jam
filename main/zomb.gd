@@ -20,6 +20,8 @@ var king: bool = false
 var king_dash: bool = false
 var king_dash_cool: int = 0
 var shoot: bool = false
+var peudo_aim: Vector2 = Vector2(1, 0)
+var real_aim: Vector2 = Vector2(1, 0)
 
 var y_vel: float = 0
 var x_vel: float = 0
@@ -52,8 +54,8 @@ func _ready() -> void:
 		$HurtBox.set_collision_mask_value(2, true)
 		$Animations.speed *= 0.8
 		speed *= 0.8
-		
-	
+	peudo_aim = position + Vector2(999, -60)
+	real_aim = position + Vector2(999, -60)
 
 func _physics_process(delta: float) -> void:
 	if type == 2 and not zomb:
@@ -79,8 +81,15 @@ func _physics_process(delta: float) -> void:
 			$Animations.flip_h = (position.direction_to(target) * speed * randf_range(0.9, 1.1)).x > 0
 		if position.distance_to(target) <= 260 and Gamestate.real_zombs.size() > 0:
 			if $Animations.moving == false:
-				$Animations.flip_h = (position.direction_to(Gamestate.real_zombs[0].position) * speed * randf_range(0.9, 1.1)).x > 0
-				$Animations/Sprite2D.aim(Gamestate.real_zombs[0].position + Vector2(0, -60))
+				$Animations.flip_h = (real_aim).x > 0
+				peudo_aim = Gamestate.real_zombs[0].position + Vector2(0, -60)
+		elif position.distance_to(target) > 260:
+			if $Animations.flip_h:
+				peudo_aim = position + Vector2(999, -60)
+			else:
+				peudo_aim = position + Vector2(-999, -60)
+		real_aim = lerp(real_aim, peudo_aim, 1 - pow(0.05, delta))
+		$Animations/Sprite2D.aim(real_aim)
 	y_vel = y_vel * 0.9
 	x_vel = x_vel * 0.9
 	y_vel2 = y_vel2 * 0.9
@@ -193,7 +202,12 @@ func turn_zomb():
 	ghost.type = 0
 	add_sibling(ghost)
 	$Animations.y_scale_vel = -140
-	Gamestate.camera.shake += 10
+	if Gamestate.camera.shake > 25:
+		Gamestate.camera.shake += 2
+	elif Gamestate.camera.shake > 15:
+		Gamestate.camera.shake += 5
+	else:
+		Gamestate.camera.shake += 10
 
 func turn_flee(from: Vector2):
 	if not flee:

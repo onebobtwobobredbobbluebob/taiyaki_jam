@@ -47,6 +47,8 @@ func _process(delta: float) -> void:
 			y_scale_vel = -4
 		if frame == 2 and last_frame == 1:
 			y_scale_vel = -25
+			if Gamestate.camera.shake < 7.5:
+				Gamestate.camera.shake += 2.5
 		if frame == 1 and last_frame == 0:
 			if Gamestate.cards[1]:
 				get_parent().lunge()
