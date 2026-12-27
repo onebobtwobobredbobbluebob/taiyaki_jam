@@ -18,7 +18,7 @@ load_path = "res://.godot/imported/zomb_start.png-cff8204908fd512d6d1b26e25aeada
 script = ExtResource("1_cmtxc")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1669785994]
-scale = Vector2(1.2, 1.2)
+scale = Vector2(1.4, 1.4)
 texture = ExtResource("2_cmtxc")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1881998933]

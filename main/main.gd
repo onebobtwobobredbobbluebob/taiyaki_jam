@@ -13,6 +13,10 @@ func _process(delta: float) -> void:
 func start_game():
 	if not game_started:
 		game_started = true
+		Gamestate.real_zombs.clear()
+		Gamestate.score = 0
+		Gamestate.cards = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+		Gamestate.zomb_id = 0
 		var thing = WORLD.instantiate()
 		world = thing
 		add_child(thing)

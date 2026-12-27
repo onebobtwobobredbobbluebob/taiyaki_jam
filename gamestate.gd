@@ -66,7 +66,6 @@ var card_desc: Array[String] = [
 func _ready() -> void:
 	pass
 
-
 func _process(delta: float) -> void:
 	pass
 
@@ -78,6 +77,6 @@ func _physics_process(delta: float) -> void:
 		temp_speed += 0.3
 	if cards[11] == true:
 		spawner.add_zombs_5()
-		cards[11] == false
+		cards[11] = false
 	
 	zomb_speed = temp_speed

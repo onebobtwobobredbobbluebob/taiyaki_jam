@@ -309,9 +309,10 @@ func shot(from: Vector2):
 
 func lunge():
 	var vect = position.direction_to(get_global_mouse_position()) * 5 * randf_range(0.9, 1.1) * Gamestate.zomb_speed
-	vect *= 2
+	vect *= 2.4
+	
 	if Gamestate.cards[6]:
-		vect *= 1.7
+		vect *= 1.8
 	x_vel = vect.x * randf_range(0.9, 1.1)
 	$Animations.flip_h = x_vel > 0
 	y_vel = vect.y * randf_range(0.9, 1.1)
