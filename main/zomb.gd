@@ -21,6 +21,7 @@ var king_dash_cool: int = 0
 var shoot: bool = false
 var peudo_aim: Vector2 = Vector2(1, 0)
 var real_aim: Vector2 = Vector2(1, 0)
+var old_flipped: bool = false
 
 var y_vel: float = 0
 var x_vel: float = 0
@@ -83,7 +84,7 @@ func _physics_process(delta: float) -> void:
 			$Animations.flip_h = (position.direction_to(target) * speed * randf_range(0.9, 1.1)).x > 0
 		if position.distance_to(target) <= 260 and Gamestate.real_zombs.size() > 0:
 			if $Animations.moving == false:
-				$Animations.flip_h = (real_aim).x > 0
+				$Animations.flip_h = (real_aim - global_position).x < 0
 				peudo_aim = Gamestate.real_zombs[0].position + Vector2(0, -60)
 		elif position.distance_to(target) > 260:
 			if $Animations.flip_h:
@@ -93,7 +94,11 @@ func _physics_process(delta: float) -> void:
 		real_aim = lerp(real_aim, peudo_aim, 1 - pow(0.05, delta))
 		$Animations/Sprite2D.aim(real_aim)
 	
+	if zomb and Gamestate.cards[9]:
+		if $Animations.flip_h != old_flipped:
+			lunge2()
 	
+	old_flipped = $Animations.flip_h
 	y_vel = y_vel * 0.9
 	x_vel = x_vel * 0.9
 	y_vel2 = y_vel2 * 0.9
@@ -147,7 +152,7 @@ func hop():
 		if king and Gamestate.cards[0] and Gamestate.cards[5]:
 			vect *= 1.8
 		if king_dash:
-			if king_dash_cool <= 0 or (Gamestate.cards[4] and king_dash_cool <= 3):
+			if king_dash_cool <= 0 or (Gamestate.cards[4] and king_dash_cool <= 2):
 				vect = position.direction_to(get_global_mouse_position()) * 40 * randf_range(0.7, 0.8)
 				if Gamestate.cards[3]:
 					vect *= 2
@@ -177,7 +182,10 @@ func hop():
 				$Animations.moving = true
 		elif type == 4:
 			if Gamestate.real_zombs.size() > 0:
-				target = Gamestate.real_zombs[-1].position
+				if is_instance_valid(Gamestate.real_zombs[-1]):
+					target = Gamestate.real_zombs[-1].position
+				else:
+					target = Gamestate.real_zombs[0].position
 			else:
 				type = 3
 				target.x = randf_range(-Gamestate.CENTER.x, Gamestate.CENTER.x)
@@ -258,37 +266,41 @@ func turn_zomb_quiet():
 			$Animations.play("idle")
 		#print("new count: " + str(Gamestate.real_zombs.size()))
 
+func zomb_die():
+	$Animations.y_scale_vel = -110
+	#print("shot! " + "old count: " + str(Gamestate.real_zombs.size()) + " id: " + $Label.text)
+	Gamestate.real_zombs.remove_at(Gamestate.real_zombs.find(self))
+	#print("new count: " + str(Gamestate.real_zombs.size()))
+	if king:
+		if Gamestate.real_zombs.size() > 0:
+			Gamestate.real_zombs[0].king = true
+	var thing = DEATH_PARTICLES.instantiate()
+	thing.position = position
+	add_sibling(thing)
+	
+	var ghost = DEATH.instantiate()
+	ghost.position = position
+	if king and Gamestate.cards[0]:
+		ghost.type = 2
+	else:
+		ghost.type = 1
+	add_sibling(ghost)
+	
+	$AudioStreamPlayer2D.pitch_scale = randf_range(0.8, 1.2)
+	$AudioStreamPlayer2D.play()
+	
+	Gamestate.camera.shake += 20
+
 func shot(from: Vector2):
 	if not shoot:
 		shoot = true
-		$Animations.y_scale_vel = -110
-		#print("shot! " + "old count: " + str(Gamestate.real_zombs.size()) + " id: " + $Label.text)
-		Gamestate.real_zombs.remove_at(Gamestate.real_zombs.find(self))
-		#print("new count: " + str(Gamestate.real_zombs.size()))
-		if king:
-			if Gamestate.real_zombs.size() > 0:
-				Gamestate.real_zombs[0].king = true
-		var thing = DEATH_PARTICLES.instantiate()
-		thing.position = position
-		add_sibling(thing)
-		
-		Gamestate.camera.shake += 20
 		
 		var other_thing = SHOT_PARTICLE.instantiate()
 		other_thing.position = position
 		other_thing.position.y += -37
-		$AudioStreamPlayer2D.pitch_scale = randf_range(0.8, 1.2)
-		$AudioStreamPlayer2D.play()
 		other_thing.direction = global_position - from
 		add_sibling(other_thing)
 		
-		var ghost = DEATH.instantiate()
-		ghost.position = position
-		if king and Gamestate.cards[0]:
-			ghost.type = 2
-		else:
-			ghost.type = 1
-		add_sibling(ghost)
 		queue_free()
 
 func lunge():
@@ -300,6 +312,17 @@ func lunge():
 	$Animations.flip_h = x_vel > 0
 	y_vel = vect.y * randf_range(0.9, 1.1)
 
+func lunge2():
+	var vect = position.direction_to(get_global_mouse_position()) * 5 * randf_range(0.9, 1.1) * Gamestate.zomb_speed
+	vect *= 1.7
+	x_vel = vect.x * randf_range(0.9, 1.1)
+	$Animations.flip_h = x_vel > 0
+	y_vel = vect.y * randf_range(0.9, 1.1)
+
 func explode():
 	if type == 4 and not zomb:
 		queue_free()
+
+func get_exploded(from: Vector2):
+	if not shoot:
+		shoot = true

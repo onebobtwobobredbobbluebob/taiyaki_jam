@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://csehvvsnsuu38" path="res://assets/very_scared_guy2_blue_idle.png" id="16_bkkgt"]
 [ext_resource type="Texture2D" uid="uid://ddabdosihis5q" path="res://assets/guy_ak47_firing.png" id="18_ti66e"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="21_sbueg"]
+[ext_resource type="Script" uid="uid://b8s3utr74x7w0" path="res://main/explosion_hitbox.gd" id="24_uctck"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d5n2w"]
 radius = 18.0
@@ -198,7 +199,10 @@ radius = 382.41055
 radius = 280.00714
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4o8uc"]
-radius = 215.63905
+radius = 122.238594
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kvjc3"]
+radius = 67.50741
 
 [node name="Zomb" type="RigidBody2D" unique_id=1248874493]
 gravity_scale = 0.0
@@ -230,7 +234,7 @@ debug_color = Color(1, 0.12156863, 0, 0.41960785)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_d5n2w")
 animation = &"cray"
-frame_progress = 0.89393735
+frame_progress = 0.0389403
 offset = Vector2(0, -90)
 script = ExtResource("3_gglxk")
 
@@ -319,10 +323,23 @@ script = ExtResource("11_u5tfx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Area2D5" unique_id=601403497]
 modulate = Color(1, 1, 1, 0.19607843)
-position = Vector2(-82, -80)
+position = Vector2(-80, -70)
 rotation = 1.5707964
 scale = Vector2(0.9, 1)
 shape = SubResource("CircleShape2D_4o8uc")
+disabled = true
+debug_color = Color(0.8976801, 0.5684, 0.98, 0.41960785)
+
+[node name="Area2D6" type="Area2D" parent="Animations" unique_id=2043226826]
+scale = Vector2(2, 2)
+script = ExtResource("24_uctck")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Area2D6" unique_id=1483498465]
+modulate = Color(1, 1, 1, 0.19607843)
+position = Vector2(-4, -24)
+rotation = 1.5707964
+scale = Vector2(0.8, 1)
+shape = SubResource("CircleShape2D_kvjc3")
 disabled = true
 debug_color = Color(0.8976801, 0.5684, 0.98, 0.41960785)
 
