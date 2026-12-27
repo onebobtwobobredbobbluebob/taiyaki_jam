@@ -130,7 +130,7 @@ func hop():
 	if zomb:
 		vect = position.direction_to(get_global_mouse_position()) * 5 * randf_range(0.7, 0.8) * Gamestate.zomb_speed
 		if king and Gamestate.cards[0] and Gamestate.cards[5]:
-			vect *= 1.4
+			vect *= 1.8
 		if king_dash:
 			if king_dash_cool or Gamestate.cards[4]:
 				vect = position.direction_to(get_global_mouse_position()) * 40 * randf_range(0.7, 0.8)
@@ -183,6 +183,7 @@ func turn_zomb():
 	turn_zomb_quiet()
 	var ghost = DEATH.instantiate()
 	ghost.position = position
+	ghost.type = 0
 	add_sibling(ghost)
 	$Animations.y_scale_vel = -140
 	Gamestate.camera.shake += 10
@@ -197,10 +198,10 @@ func turn_flee(from: Vector2):
 		$Animations.y_scale_vel = -110
 		if type == 1:
 			$Animations.speed *= 1.40
-			speed *= 5
+			speed *= 3
 		else:
 			$Animations.speed *= 1.29
-			speed *= 3
+			speed *= 1.8
 		var vect_to = from.direction_to(global_position)
 		target = position + vect_to * 2000
 		death = true
@@ -229,7 +230,9 @@ func shot(from: Vector2):
 	var thing = DEATH_PARTICLES.instantiate()
 	thing.position = position
 	add_sibling(thing)
+	
 	Gamestate.camera.shake += 20
+	
 	var other_thing = SHOT_PARTICLE.instantiate()
 	other_thing.position = position
 	other_thing.position.y += -37
@@ -237,12 +240,21 @@ func shot(from: Vector2):
 	$AudioStreamPlayer2D.play()
 	other_thing.direction = global_position - from
 	add_sibling(other_thing)
+	
+	var ghost = DEATH.instantiate()
+	ghost.position = position
+	if king and Gamestate.cards[0]:
+		ghost.type = 2
+	else:
+		ghost.type = 1
+	add_sibling(ghost)
 	queue_free()
 
 func lunge():
 	var vect = position.direction_to(get_global_mouse_position()) * 5 * randf_range(0.9, 1.1) * Gamestate.zomb_speed
+	vect *= 2
 	if Gamestate.cards[6]:
-		vect *= 2
+		vect *= 1.7
 	x_vel = vect.x * randf_range(0.9, 1.1)
 	$Animations.flip_h = x_vel > 0
 	y_vel = vect.y * randf_range(0.9, 1.1)

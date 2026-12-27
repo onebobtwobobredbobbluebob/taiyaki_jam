@@ -7,8 +7,8 @@
 [ext_resource type="Script" uid="uid://m0ijl4ilsyfs" path="res://main/node_2d_2.gd" id="4_tv7ag"]
 [ext_resource type="Script" uid="uid://bvyah0xtc2olt" path="res://main/cards.gd" id="6_0h8po"]
 [ext_resource type="Script" uid="uid://cxyjxvv2o2xp7" path="res://main/card.gd" id="6_o80qs"]
-[ext_resource type="Texture2D" uid="uid://lmqe0861ylt0" path="res://assets/card.png" id="6_qtrhv"]
 [ext_resource type="Texture2D" uid="uid://5iiojitotw5c" path="res://assets/bricks.png" id="7_7a1mn"]
+[ext_resource type="Texture2D" uid="uid://cs526dwkny06p" path="res://assets/card_new.png" id="9_7a1mn"]
 [ext_resource type="Script" uid="uid://bhs4vgpmk5v1k" path="res://main/sprite_2d_2.gd" id="9_bg6xb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_20you"]
@@ -45,8 +45,7 @@ position = Vector2(-400, 60)
 script = ExtResource("6_o80qs")
 
 [node name="Sprite2D" type="Sprite2D" parent="Node2D2/Node2D2/A" unique_id=1183152482]
-modulate = Color(0.80066663, 1, 0.77, 1)
-texture = ExtResource("6_qtrhv")
+texture = ExtResource("9_7a1mn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D2/Node2D2/A" unique_id=1610992241]
 visible = false
@@ -69,8 +68,7 @@ position = Vector2(0, 60)
 script = ExtResource("6_o80qs")
 
 [node name="Sprite2D" type="Sprite2D" parent="Node2D2/Node2D2/B" unique_id=132115356]
-modulate = Color(0.8, 1, 0.76862746, 1)
-texture = ExtResource("6_qtrhv")
+texture = ExtResource("9_7a1mn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D2/Node2D2/B" unique_id=1229659620]
 visible = false
@@ -93,8 +91,7 @@ position = Vector2(400, 60)
 script = ExtResource("6_o80qs")
 
 [node name="Sprite2D" type="Sprite2D" parent="Node2D2/Node2D2/C" unique_id=417472721]
-modulate = Color(0.8, 1, 0.76862746, 1)
-texture = ExtResource("6_qtrhv")
+texture = ExtResource("9_7a1mn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D2/Node2D2/C" unique_id=1689838699]
 visible = false

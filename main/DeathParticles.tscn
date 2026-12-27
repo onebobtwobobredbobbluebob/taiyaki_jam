@@ -15,12 +15,13 @@ load_path = "res://.godot/imported/particle_explosion_big.png-59a5a44223ae80a01f
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [sub_resource type="Gradient" id="Gradient_sbueg"]
-offsets = PackedFloat32Array(0.007782101, 0.12162162, 0.6225681, 0.9459459, 1)
+offsets = PackedFloat32Array(0.14619882, 0.25146198, 0.6225681, 0.9459459, 1)
 colors = PackedColorArray(0.65, 0.09749998, 0, 1, 0.32658502, 0.43, 0.2623, 1, 0.319, 0.58, 0.35380003, 1, 0.04568571, 0.3743717, 0.08951053, 1, 0.2142, 0.34, 0.23097333, 1)
 
 [node name="CPUParticles2D" type="CPUParticles2D" unique_id=1780865958]
 material = SubResource("CanvasItemMaterial_d5n2w")
 emitting = false
+amount = 16
 texture = SubResource("CompressedTexture2D_sbueg")
 one_shot = true
 explosiveness = 1.0

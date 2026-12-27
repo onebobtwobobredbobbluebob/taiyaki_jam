@@ -39,5 +39,6 @@ func _process(delta: float) -> void:
 				$Node2D2/B.index = 10
 				$Node2D2/C.index = 11
 	last_score = Gamestate.score
+
 func resume():
 	$Node2D.process_mode = Node.PROCESS_MODE_INHERIT

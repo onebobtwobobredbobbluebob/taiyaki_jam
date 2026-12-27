@@ -19,6 +19,7 @@ colors = PackedColorArray(0.31, 0.046499994, 0, 1, 0.65, 0.09749998, 0, 1, 0.57,
 [node name="CPUParticles2D" type="CPUParticles2D" unique_id=987895148]
 material = SubResource("CanvasItemMaterial_d5n2w")
 emitting = false
+amount = 16
 texture = ExtResource("1_65h62")
 one_shot = true
 explosiveness = 1.0

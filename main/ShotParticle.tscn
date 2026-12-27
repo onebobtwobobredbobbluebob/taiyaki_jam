@@ -10,8 +10,8 @@ particles_anim_v_frames = 4
 particles_anim_loop = false
 
 [sub_resource type="Gradient" id="Gradient_20you"]
-offsets = PackedFloat32Array(0, 0.7379913, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.91266376, 1, 1, 1, 0)
+offsets = PackedFloat32Array(0, 0.39766082, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.91266376, 0.39, 0.39, 0.39, 0)
 
 [sub_resource type="Gradient" id="Gradient_bkkgt"]
 offsets = PackedFloat32Array(0, 0.47598255, 0.6069869, 1)
@@ -22,16 +22,18 @@ material = SubResource("CanvasItemMaterial_d5n2w")
 emitting = false
 amount = 20
 texture = ExtResource("1_cr3xy")
-lifetime = 6.0
+lifetime = 3.0
 one_shot = true
-preprocess = 1.0
-speed_scale = 19.33
-explosiveness = 0.9
-spread = 5.0
+speed_scale = 9.1
+explosiveness = 0.8
+spread = 10.0
 gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
 initial_velocity_max = 60.0
-damping_min = 50.0
-damping_max = 50.0
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+damping_min = 20.0
+damping_max = 30.0
 angle_min = -720.0
 angle_max = 720.0
 scale_amount_min = 0.1
