@@ -228,7 +228,7 @@ func shot(from: Vector2):
 	Gamestate.camera.shake += 20
 	var other_thing = SHOT_PARTICLE.instantiate()
 	other_thing.position = position
-	other_thing.position.y = -37.0
+	other_thing.position.y += -37
 	other_thing.direction = global_position - from
 	add_sibling(other_thing)
 	queue_free()
