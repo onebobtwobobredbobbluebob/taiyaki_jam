@@ -214,7 +214,7 @@ func turn_zomb_quiet():
 			$Animations.play("idle")
 		print(Gamestate.real_zombs)
 
-func shot():
+func shot(from: Vector2):
 	$Animations.y_scale_vel = -110
 	Gamestate.real_zombs.remove_at(Gamestate.real_zombs.find(self))
 	if king:
@@ -224,6 +224,9 @@ func shot():
 	thing.position = position
 	add_sibling(thing)
 	Gamestate.camera.shake += 20
+	
+	
+	
 	queue_free()
 
 func lunge():

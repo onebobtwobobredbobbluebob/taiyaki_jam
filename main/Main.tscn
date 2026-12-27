@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bvyah0xtc2olt" path="res://main/cards.gd" id="6_0h8po"]
 [ext_resource type="Script" uid="uid://cxyjxvv2o2xp7" path="res://main/card.gd" id="6_o80qs"]
 [ext_resource type="Texture2D" uid="uid://lmqe0861ylt0" path="res://assets/card.png" id="6_qtrhv"]
+[ext_resource type="Texture2D" uid="uid://5iiojitotw5c" path="res://assets/bricks.png" id="7_7a1mn"]
 [ext_resource type="Script" uid="uid://bhs4vgpmk5v1k" path="res://main/sprite_2d_2.gd" id="9_bg6xb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_20you"]
@@ -33,6 +34,11 @@ script = ExtResource("2_wbnyf")
 [node name="Node2D2" type="Node2D" parent="Node2D2" unique_id=806703862]
 z_index = 1000
 script = ExtResource("6_0h8po")
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D2/Node2D2" unique_id=1164844690]
+modulate = Color(1, 1, 1, 0.5882353)
+scale = Vector2(2, 2)
+texture = ExtResource("7_7a1mn")
 
 [node name="A" type="Area2D" parent="Node2D2/Node2D2" unique_id=937630219]
 position = Vector2(-400, 60)
