@@ -199,7 +199,7 @@ radius = 382.41055
 radius = 280.00714
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4o8uc"]
-radius = 122.238594
+radius = 137.79228
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kvjc3"]
 radius = 67.50741
@@ -234,7 +234,7 @@ debug_color = Color(1, 0.12156863, 0, 0.41960785)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_d5n2w")
 animation = &"cray"
-frame_progress = 0.0389403
+frame_progress = 0.28815496
 offset = Vector2(0, -90)
 script = ExtResource("3_gglxk")
 
@@ -323,7 +323,7 @@ script = ExtResource("11_u5tfx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Area2D5" unique_id=601403497]
 modulate = Color(1, 1, 1, 0.19607843)
-position = Vector2(-80, -70)
+position = Vector2(-26, -79.99999)
 rotation = 1.5707964
 scale = Vector2(0.9, 1)
 shape = SubResource("CircleShape2D_4o8uc")
@@ -336,11 +336,10 @@ script = ExtResource("24_uctck")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Area2D6" unique_id=1483498465]
 modulate = Color(1, 1, 1, 0.19607843)
-position = Vector2(-4, -24)
+position = Vector2(-8, -9)
 rotation = 1.5707964
 scale = Vector2(0.8, 1)
 shape = SubResource("CircleShape2D_kvjc3")
-disabled = true
 debug_color = Color(0.8976801, 0.5684, 0.98, 0.41960785)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1185004685]

@@ -84,8 +84,9 @@ func _physics_process(delta: float) -> void:
 			$Animations.flip_h = (position.direction_to(target) * speed * randf_range(0.9, 1.1)).x > 0
 		if position.distance_to(target) <= 260 and Gamestate.real_zombs.size() > 0:
 			if $Animations.moving == false:
-				$Animations.flip_h = (real_aim - global_position).x < 0
-				peudo_aim = Gamestate.real_zombs[0].position + Vector2(0, -60)
+				$Animations.flip_h = (global_position - real_aim).x < 0
+				if Gamestate.real_zombs.size() > 0:
+					peudo_aim = Gamestate.real_zombs[0].position + Vector2(0, -60)
 		elif position.distance_to(target) > 260:
 			if $Animations.flip_h:
 				peudo_aim = position + Vector2(999, -60)
@@ -192,6 +193,8 @@ func hop():
 				target.y = randf_range(-Gamestate.CENTER.y, Gamestate.CENTER.y)
 			if position.distance_to(target) < 200:
 				vect *= 1.8
+			if position.distance_to(target) < 30:
+				explode()
 		else:
 			if position.distance_to(target) < 30:
 				if death:
@@ -294,6 +297,7 @@ func zomb_die():
 func shot(from: Vector2):
 	if not shoot:
 		shoot = true
+		zomb_die()
 		
 		var other_thing = SHOT_PARTICLE.instantiate()
 		other_thing.position = position
@@ -321,8 +325,12 @@ func lunge2():
 
 func explode():
 	if type == 4 and not zomb:
-		queue_free()
+		$Animations/Area2D6.explode()
 
 func get_exploded(from: Vector2):
 	if not shoot:
 		shoot = true
+		print("eawfeaw")
+		if zomb:
+			zomb_die()
+		queue_free()

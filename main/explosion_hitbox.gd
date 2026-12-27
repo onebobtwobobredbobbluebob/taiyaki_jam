@@ -14,7 +14,10 @@ func _process(delta: float) -> void:
 		$CollisionShape2D.position.x = orig_x
 
 func explode():
+	print("eawfeaw3")
 	for item in get_overlapping_areas():
+		print("eawfeaw2")
 		if item is HurtBox:
 			if item != get_parent().get_parent().hurt_box:
 				item.get_parent().get_exploded(global_position)
+	get_parent().get_parent().queue_free()
