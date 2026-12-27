@@ -4,6 +4,7 @@ class_name Zomb
 
 const DEATH_PARTICLES = preload("uid://d4jpfd1uahclm")
 const SHOT_PARTICLE = preload("uid://che8ktlqar0fm")
+const DEATH = preload("uid://dymjxssw1hvmp")
 
 
 var type: int = 0
@@ -180,6 +181,9 @@ func hop():
 
 func turn_zomb():
 	turn_zomb_quiet()
+	var ghost = DEATH.instantiate()
+	ghost.position = position
+	add_sibling(ghost)
 	$Animations.y_scale_vel = -140
 	Gamestate.camera.shake += 10
 
@@ -229,6 +233,8 @@ func shot(from: Vector2):
 	var other_thing = SHOT_PARTICLE.instantiate()
 	other_thing.position = position
 	other_thing.position.y += -37
+	$AudioStreamPlayer2D.pitch_scale = randf_range(0.8, 1.2)
+	$AudioStreamPlayer2D.play()
 	other_thing.direction = global_position - from
 	add_sibling(other_thing)
 	queue_free()

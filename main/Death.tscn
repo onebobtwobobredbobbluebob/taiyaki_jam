@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://dymjxssw1hvmp"]
+
+[ext_resource type="Script" uid="uid://cniswn72rtysn" path="res://main/death.gd" id="1_6obbx"]
+[ext_resource type="Texture2D" uid="uid://bkmejbi7t8kwd" path="res://assets/zombiey_bite.png" id="2_1am13"]
+[ext_resource type="Texture2D" uid="uid://xojj2wh6dmyi" path="res://assets/zombiey_bite_new_1_headband.png" id="3_cr6os"]
+[ext_resource type="Texture2D" uid="uid://buwvuw3nfup3j" path="res://assets/zombiey_bite_2_headband.png" id="4_vbx1n"]
+[ext_resource type="Texture2D" uid="uid://boa7j6ksvhk7t" path="res://assets/zombiey_bite_new_3_headband.png" id="5_ogp6r"]
+[ext_resource type="Texture2D" uid="uid://c5fs8kwwtf2mw" path="res://assets/zombiey_idle_headband.png" id="6_8lek7"]
+[ext_resource type="Texture2D" uid="uid://b26kyvh3jhpi8" path="res://assets/craycray_guy_idle.png" id="7_a67o8"]
+[ext_resource type="Texture2D" uid="uid://cmg61ru52b8pj" path="res://assets/craycray_guy_idle_2.png" id="8_o1tyt"]
+[ext_resource type="Texture2D" uid="uid://du88jrowaar60" path="res://assets/dead_ghost.png" id="9_u75ob"]
+[ext_resource type="Texture2D" uid="uid://bbf7oj2q7y63y" path="res://assets/guy_idle.png" id="10_npuup"]
+[ext_resource type="Texture2D" uid="uid://cproqt13ga3c3" path="res://assets/military_guy_idle.png" id="11_6eait"]
+[ext_resource type="Texture2D" uid="uid://8mv7sh3ghyjb" path="res://assets/scared_guy_idle_color.png" id="12_wley5"]
+[ext_resource type="Texture2D" uid="uid://bfcn1ww5enqfe" path="res://assets/very_scared_guy2_idle.png" id="13_47t14"]
+[ext_resource type="Texture2D" uid="uid://csehvvsnsuu38" path="res://assets/very_scared_guy2_blue_idle.png" id="14_eqxab"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbnyf"]
+atlas = ExtResource("2_1am13")
+region = Rect2(0, 0, 120, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kcm4"]
+atlas = ExtResource("2_1am13")
+region = Rect2(0, 180, 120, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmtxc"]
+atlas = ExtResource("2_1am13")
+region = Rect2(0, 360, 120, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tv7ag"]
+atlas = ExtResource("2_1am13")
+region = Rect2(0, 540, 120, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gglxk"]
+atlas = ExtResource("2_1am13")
+region = Rect2(0, 540, 120, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ebk5k"]
+animations = [{
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_wbnyf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kcm4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cmtxc")
+}, {
+"duration": 0.01,
+"texture": SubResource("AtlasTexture_tv7ag")
+}],
+"loop": 0,
+"name": &"bite",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("3_cr6os")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_vbx1n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ogp6r")
+}, {
+"duration": 0.01,
+"texture": ExtResource("6_8lek7")
+}],
+"loop": 0,
+"name": &"bite_headband",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_a67o8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_o1tyt")
+}],
+"loop": 1,
+"name": &"cray",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_u75ob")
+}],
+"loop": 1,
+"name": &"ghost",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.01,
+"texture": ExtResource("10_npuup")
+}],
+"loop": 0,
+"name": &"guy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.01,
+"texture": SubResource("AtlasTexture_gglxk")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.01,
+"texture": ExtResource("6_8lek7")
+}],
+"loop": 0,
+"name": &"idle_headband",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_6eait")
+}],
+"loop": 1,
+"name": &"military",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_wley5")
+}],
+"loop": 1,
+"name": &"scared",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_47t14")
+}],
+"loop": 1,
+"name": &"very_scared",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_eqxab")
+}],
+"loop": 1,
+"name": &"very_scared_blue",
+"speed": 5.0
+}]
+
+[node name="Death" type="Node2D" unique_id=968698076]
+script = ExtResource("1_6obbx")
+
+[node name="Animations" type="AnimatedSprite2D" parent="." unique_id=665722041]
+modulate = Color(1, 1, 1, 0.5882353)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_ebk5k")
+animation = &"ghost"
+offset = Vector2(0, -90)
