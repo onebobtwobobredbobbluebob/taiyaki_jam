@@ -19,5 +19,5 @@ after you bite a certain amount of people, there are also upgrades you can get v
 <img width="1852" height="1110" alt="image" src="https://github.com/user-attachments/assets/e3fdcaf4-c5ba-4a59-aa9d-8457200a9a7a" />
 
 
-
-no generative ai was ever used in this!
+# AI Declaration
+no generative ai was ever used in the making of this entire project!
