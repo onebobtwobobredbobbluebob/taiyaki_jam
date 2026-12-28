@@ -20,3 +20,8 @@ func _process(delta: float) -> void:
 		modulate.a = 1 - timer
 	else:
 		modulate.a = 0
+	
+	if modulate.a >= 0.9:
+		$TextureButton.mouse_filter = $TextureButton.MOUSE_FILTER_STOP
+	else:
+		$TextureButton.mouse_filter = $TextureButton.MOUSE_FILTER_IGNORE

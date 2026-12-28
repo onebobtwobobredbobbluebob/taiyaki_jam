@@ -101,12 +101,9 @@ var card_desc: Array[String] = [
 	"Zombies bites deal more damage to people!", 
 	"Zombies bites deal more damage to veicles!", # req above
 	"Zombies can undergo mitosis after biting enough people!", 
-	"Zombies spawn with tiny hats!", # req everything, also gives zombies +1 life kinda cuz any explosive or bullet or anything destroys the hat first (traffic cone or bucket hat for the pvz referece)
-	"", 
-	"", 
-	"", 
-	"", 
+	"Zombies spawn with tiny hats!" # req everything, also gives zombies +1 life kinda cuz any explosive or bullet or anything destroys the hat first (traffic cone or bucket hat for the pvz referece)
 ]
+
 # 1 is gonna be king dash thingy
 # 2 is gonna be bite-lunge
 # 3 is gonna be faster speed

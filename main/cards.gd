@@ -7,6 +7,7 @@ func _ready() -> void:
 	pass
 
 func _process(delta: float) -> void:
+	#print(modulate.a)
 	if card_chosen == true:
 		timer += delta
 		modulate.a = 1 - timer

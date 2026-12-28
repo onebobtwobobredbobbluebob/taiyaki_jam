@@ -20,9 +20,12 @@ func _process(delta: float) -> void:
 			else:
 				$Node2D.process_mode = Node.PROCESS_MODE_DISABLED
 	if Gamestate.score > last_score:
-		if Gamestate.score > 3 and last_score <= 3:
-			choose_cards()
-		if Gamestate.score > 11 and last_score <= 11:
+		if Gamestate.score > 1 and last_score <= 1:
+			choosing_card = true
+			$Node2D2/A.index = 0
+			$Node2D2/B.index = 1
+			$Node2D2/C.index = 2
+		if Gamestate.score > 2 and last_score <= 2:
 			choose_cards()
 	last_score = Gamestate.score
 
@@ -30,27 +33,33 @@ func resume():
 	$Node2D.process_mode = Node.PROCESS_MODE_INHERIT
 
 func choose_cards():
-	var availible: Array[bool]
+	var availible: Array[int]
 	var index = 0
 	for i in Gamestate.cards:
 		if i:
 			availible.append_array(Gamestate.card_unlocks1[index])
-		index += 0
+		index += 1
 	
 	if availible.size() > 0:
 		choosing_card = true
 		var chosen_index: int = availible.pick_random()
+		print(availible)
 		filter_temp = chosen_index
-		availible.filter(filter_out(chosen_index))
+		availible.filter(filter_out)
+		print(availible)
 		$Node2D2/A.index = chosen_index
 		if availible.size() > 0:
 			chosen_index = availible.pick_random()
 			filter_temp = chosen_index
+			availible.filter(filter_out)
+			print(availible)
 			$Node2D2/B.index = chosen_index
 			
 			if availible.size() > 0:
 				chosen_index= availible.pick_random()
 				filter_temp = chosen_index
+				availible.filter(filter_out)
+				print(availible)
 				$Node2D2/C.index = chosen_index
 			else:
 				$Node2D2/C.index = 0
@@ -63,6 +72,8 @@ func choose_cards():
 
 func filter_out(value: int):
 	if value == filter_temp:
+		print(value)
+		print(filter_temp)
 		return false
 	else:
 		return true
