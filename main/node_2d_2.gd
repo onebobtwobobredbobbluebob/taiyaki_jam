@@ -2,6 +2,7 @@ extends Node2D
 
 var choosing_card: bool = false
 var last_score: int = 0
+var filter_temp: int
 
 func _ready() -> void:
 	pass
@@ -42,3 +43,40 @@ func _process(delta: float) -> void:
 
 func resume():
 	$Node2D.process_mode = Node.PROCESS_MODE_INHERIT
+
+func choose_cards():
+	var availible: Array[bool]
+	var index = 0
+	for i in Gamestate.cards:
+		if i:
+			availible.append_array(Gamestate.card_unlocks1[index])
+		index += 0
+	
+	if availible.size() > 0:
+		choosing_card = true
+		var chosen_index: int = availible.pick_random()
+		filter_temp = chosen_index
+		availible.filter(filter_out(chosen_index))
+		$Node2D2/A.index = chosen_index
+		
+		if availible.size() > 0:
+			chosen_index = availible.pick_random()
+			filter_temp = chosen_index
+			$Node2D2/B.index = chosen_index
+			
+			if availible.size() > 0:
+				chosen_index= availible.pick_random()
+				filter_temp = chosen_index
+				$Node2D2/C.index = chosen_index
+			else:
+				$Node2D2/C.index = 0
+				$Node2D2/C.blank = true
+		else:
+			$Node2D2/B.index = 0
+			$Node2D2/B.blank = true
+
+func filter_out(value: int):
+	if value == filter_temp:
+		return false
+	else:
+		return true

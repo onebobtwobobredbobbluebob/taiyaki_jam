@@ -8,6 +8,33 @@ var cards: Array[bool] = [false, false, false, false, false, false, false, false
 var zomb_speed: float = 1
 var spawner
 var zomb_id: int = 0
+var card_unlocks1: Array[Array] = [
+	[3, 4, 5], 
+	[6, 7, 8], 
+	[9, 10, 11], 
+	[], 
+	[], 
+	[], 
+	[], 
+	[], 
+	[], 
+	[], 
+	[], 
+	[], 
+	[], 
+	[], 
+	[], 
+	[], 
+	[], 
+	[], 
+	[], 
+	[], 
+	[], 
+	[], 
+	[], 
+	[], 
+]
+
 var card_desc: Array[String] = [
 	"One specific zombie gains the ability to dash! <Press [Z] to dash>", 
 	"Lunge at the enemies when you bite!", 
@@ -24,6 +51,7 @@ var card_desc: Array[String] = [
 	"Speed boost when changing directions!", 
 	"Even faster zombies!", 
 	"+5 Existing zombies!", 
+
 	"!", 
 	"!", 
 	
