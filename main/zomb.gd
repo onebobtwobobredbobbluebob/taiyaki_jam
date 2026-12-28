@@ -152,6 +152,13 @@ func hop():
 		vect = position.direction_to(get_global_mouse_position()) * 5 * randf_range(0.7, 0.8) * Gamestate.zomb_speed
 		if king and Gamestate.cards[0] and Gamestate.cards[5]:
 			vect *= 1.8
+		if Gamestate.cards[11]:
+			for item in $Animations/Area2D7.get_overlapping_areas():
+				if item is HurtBox:
+					if item != hurt_box:
+						if not item.get_parent().zomb:
+							vect *= 1.6
+				
 		if king_dash:
 			if king_dash_cool <= 0 or (Gamestate.cards[4] and king_dash_cool <= 2):
 				vect = position.direction_to(get_global_mouse_position()) * 40 * randf_range(0.7, 0.8)

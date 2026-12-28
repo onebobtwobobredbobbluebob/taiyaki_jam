@@ -45,20 +45,19 @@ func choose_cards():
 		var chosen_index: int = availible.pick_random()
 		print(availible)
 		filter_temp = chosen_index
-		availible.filter(filter_out)
+		availible = availible.filter(filter_out)
 		print(availible)
 		$Node2D2/A.index = chosen_index
 		if availible.size() > 0:
 			chosen_index = availible.pick_random()
 			filter_temp = chosen_index
-			availible.filter(filter_out)
+			availible = availible.filter(filter_out)
 			print(availible)
 			$Node2D2/B.index = chosen_index
-			
 			if availible.size() > 0:
 				chosen_index= availible.pick_random()
 				filter_temp = chosen_index
-				availible.filter(filter_out)
+				availible = availible.filter(filter_out)
 				print(availible)
 				$Node2D2/C.index = chosen_index
 			else:
