@@ -57,6 +57,7 @@ var card_desc: Array[String] = [
 	"+12 Existing zombies!", #req above
 	"+20 Existing zombies!", #req above
 	"+35 Existing zombies!", #req above
+	"Turns everything onscreen into a zombie", #req +20 zombs
 
 	"Increase resistance to firearms!", 
 	"Increase resistance to explosives!", #req above
@@ -70,25 +71,41 @@ var card_desc: Array[String] = [
 	"Weapons used by zombies have a small chance of infecting people!", # req complex firearms
 	"Weapons used by zombies have a decent chance of infecting people!",  # req above
 	
-	# exclusive
+	# exclusive or smt
 	"All zombies move a tiny bit backwards when the king dashes", 
 	"All zombies move a tiny bit forwards when the king dashes",
 
-	# activates if you ignore for first 3 turns (unclickable, also diff color)
-	"How do you do this?", 
-	# activates if you ignore for first 4 turns
-	"Have 50 zombies and a big speed boost :D", 
-	# activates if you ignore them but choose a differnent card
-	"...why didn't you choose m", 
-	# activates if you ignore for first 5 turns
-	"...", 
+	# activates if you ignore for first 3 turns (hides all other cards)
+	"How do you do this?", # card 1
+	"Have 50 zombies and a big speed boost as a reward", # card 2
+	":D", # card 3
+	# activates if you ignore for first 4 turns (hides all other cards)
+	"... why", # card 1
+	"Free candy click me :D", # card 3
+	# activates if you ignore for first 6 turns (unclickable, also diff color) (hides all other cards)
+	">:(", # if clicked, will turn happy and give the first reward but with 75 zombs
+	# activates if you ignore for first 7 turns (unclickable, also diff color) (hides all other cards)
+	"hey", ## if clicked, will turn into yay and give the first reward but with 80 zombs
+	# activates if you ignore for first 7 turns (unclickable, also diff color) (hides all other cards)
+	"how's this even possible", ## if clicked, will turn happy and give the first reward but with 80 zombs
+	# activates if you ignore for first 8+ turns (unclickable, also diff color) (hides all other cards)
+	"...", ## if clicked, will turn happy and give the first reward but with 85 zombs
 
-
+	#synergies with when you unlock 2 of the bases
+	"Dashing zombie has bigger and faster bites!", 
+	"Zombie sprints for a while after biting!", 
+	"Hold dash button to sprint fast!",  # applies to all zombies if the upgrade for all zombies to move a bit after a dash is aquired
+	
+	"Zombies have a chance to dodge bullets!", 
+	"Zombies have a bigger chance to dodge bullets!", 
+	"Zombies bites deal more damage to people!", 
+	"Zombies bites deal more damage to veicles!", # req above
+	"Zombies can undergo mitosis after biting enough people!", 
+	"Zombies spawn with tiny hats!", # req everything, also gives zombies +1 life kinda cuz any explosive or bullet or anything destroys the hat first (traffic cone or bucket hat for the pvz referece)
 	"", 
 	"", 
-
 	"", 
-	""
+	"", 
 ]
 # 1 is gonna be king dash thingy
 # 2 is gonna be bite-lunge

@@ -234,7 +234,7 @@ debug_color = Color(1, 0.12156863, 0, 0.41960785)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_d5n2w")
 animation = &"cray"
-frame_progress = 0.97142905
+frame_progress = 0.97756845
 offset = Vector2(0, -90)
 script = ExtResource("3_gglxk")
 
