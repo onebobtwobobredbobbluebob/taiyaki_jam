@@ -4,6 +4,8 @@ made initially for the taiyaki game jam, but could not get entered bc of some te
 
 i decided to update this game because i thought it had a ton of unfulfilled potential that i couldnt fulfill during the jam bc of the time limit
 
+made by me in Godot game engine! art is also made by me using Krita!
+
 this game is a reversal of a normal zombie survival game
 
 in this game, YOU are the zombie horde, and you try to expand it
