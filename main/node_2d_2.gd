@@ -21,24 +21,9 @@ func _process(delta: float) -> void:
 				$Node2D.process_mode = Node.PROCESS_MODE_DISABLED
 	if Gamestate.score > last_score:
 		if Gamestate.score > 3 and last_score <= 3:
-			choosing_card = true
-			$Node2D2/A.index = 0
-			$Node2D2/B.index = 1
-			$Node2D2/C.index = 2
+			choose_cards()
 		if Gamestate.score > 11 and last_score <= 11:
-			choosing_card = true
-			if Gamestate.cards[0]:
-				$Node2D2/A.index = 3
-				$Node2D2/B.index = 4
-				$Node2D2/C.index = 5
-			elif Gamestate.cards[1]:
-				$Node2D2/A.index = 6
-				$Node2D2/B.index = 7
-				$Node2D2/C.index = 8
-			else:
-				$Node2D2/A.index = 9
-				$Node2D2/B.index = 10
-				$Node2D2/C.index = 11
+			choose_cards()
 	last_score = Gamestate.score
 
 func resume():
@@ -58,7 +43,6 @@ func choose_cards():
 		filter_temp = chosen_index
 		availible.filter(filter_out(chosen_index))
 		$Node2D2/A.index = chosen_index
-		
 		if availible.size() > 0:
 			chosen_index = availible.pick_random()
 			filter_temp = chosen_index
@@ -74,6 +58,8 @@ func choose_cards():
 		else:
 			$Node2D2/B.index = 0
 			$Node2D2/B.blank = true
+	else:
+		print("failed to get cards :(")
 
 func filter_out(value: int):
 	if value == filter_temp:

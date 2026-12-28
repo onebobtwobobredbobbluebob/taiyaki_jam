@@ -50,17 +50,45 @@ var card_desc: Array[String] = [
 	
 	"Speed boost when changing directions!", 
 	"Even faster zombies!", 
-	"+5 Existing zombies!", 
-
-	"!", 
-	"!", 
+	"Zombies move a lot faster but only when they are close to people!", 
 	
-	"!", 
-	"!", 
-	"!", 
-	"!", 
-	"!", 
-	"!", 
+	"+5 Existing zombies!", 
+	"+8 Existing zombies!", #req above
+	"+12 Existing zombies!", #req above
+	"+20 Existing zombies!", #req above
+	"+35 Existing zombies!", #req above
+
+	"Increase resistance to firearms!", 
+	"Increase resistance to explosives!", #req above
+	"Biting people gives health back!", #req above
+	"Increase resistance to everything!", # req explosive res
+	"Less knockback from everything!", # req explosive res
+
+	"Zombies can use basic firearms from thier previous lives!", 
+	"Zombies can use complex firearms from thier previous lives!", # req above
+	"Zombies can use gredades from thier previous lives!", # req above
+	"Weapons used by zombies have a small chance of infecting people!", # req complex firearms
+	"Weapons used by zombies have a decent chance of infecting people!",  # req above
+	
+	# exclusive
+	"All zombies move a tiny bit backwards when the king dashes", 
+	"All zombies move a tiny bit forwards when the king dashes",
+
+	# activates if you ignore for first 3 turns (unclickable, also diff color)
+	"How do you do this?", 
+	# activates if you ignore for first 4 turns
+	"Have 50 zombies and a big speed boost :D", 
+	# activates if you ignore them but choose a differnent card
+	"...why didn't you choose m", 
+	# activates if you ignore for first 5 turns
+	"...", 
+
+
+	"", 
+	"", 
+
+	"", 
+	""
 ]
 # 1 is gonna be king dash thingy
 # 2 is gonna be bite-lunge
@@ -103,8 +131,8 @@ func _physics_process(delta: float) -> void:
 		temp_speed += 0.2
 	if cards[10] == true:
 		temp_speed += 0.3
-	if cards[11] == true:
+	if cards[12] == true:
 		spawner.add_zombs_5()
-		cards[11] = false
+		cards[12] = false
 	
 	zomb_speed = temp_speed
