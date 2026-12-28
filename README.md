@@ -2,6 +2,8 @@
 
 made initially for the taiyaki game jam, but could not get entered bc of some technical issues :(
 
+i decided to update this game because i thought it had a ton of unfulfilled potential that i couldnt fulfill during the jam bc of the time limit
+
 this game is a reversal of a normal zombie survival game
 
 in this game, YOU are the zombie horde, and you try to expand it
