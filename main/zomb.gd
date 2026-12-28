@@ -202,6 +202,13 @@ func hop():
 				vect *= 1.8
 			if position.distance_to(target) < 30:
 				explode()
+			else:
+				for item in $Animations/Area2D8.get_overlapping_areas():
+					if item is HurtBox:
+						if item != hurt_box:
+							if item.get_parent().zomb:
+								explode()
+				
 		else:
 			if position.distance_to(target) < 30:
 				if death:

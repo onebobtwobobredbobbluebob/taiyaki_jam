@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="21_sbueg"]
 [ext_resource type="Script" uid="uid://b8s3utr74x7w0" path="res://main/explosion_hitbox.gd" id="24_uctck"]
 [ext_resource type="Script" uid="uid://bamqm0tonb2ls" path="res://main/speed_buff_area.gd" id="25_kvjc3"]
+[ext_resource type="Script" uid="uid://bjq5178oyqd8k" path="res://main/explode_detect.gd" id="26_lkmws"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d5n2w"]
 radius = 18.0
@@ -208,6 +209,9 @@ radius = 67.50741
 [sub_resource type="CircleShape2D" id="CircleShape2D_lkmws"]
 radius = 102.5
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_7xvyq"]
+radius = 36.593204
+
 [node name="Zomb" type="RigidBody2D" unique_id=1248874493]
 gravity_scale = 0.0
 lock_rotation = true
@@ -237,12 +241,12 @@ debug_color = Color(1, 0.12156863, 0, 0.41960785)
 [node name="Animations" type="AnimatedSprite2D" parent="." unique_id=880244894]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_d5n2w")
-animation = &"cray"
-frame_progress = 0.8076394
+animation = &"idle"
 offset = Vector2(0, -90)
 script = ExtResource("3_gglxk")
 
 [node name="Sprite2D" type="Sprite2D" parent="Animations" unique_id=673698287]
+visible = false
 position = Vector2(-2, -86)
 scale = Vector2(1.0000001, 1.0000001)
 offset = Vector2(-10, -15)
@@ -356,6 +360,18 @@ position = Vector2(-28, -31)
 rotation = 1.5707964
 scale = Vector2(0.8, 1)
 shape = SubResource("CircleShape2D_lkmws")
+debug_color = Color(0.8976801, 0.5684, 0.98, 0.41960785)
+
+[node name="Area2D8" type="Area2D" parent="Animations" unique_id=338242296]
+scale = Vector2(2, 2)
+script = ExtResource("26_lkmws")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Area2D8" unique_id=161896713]
+modulate = Color(1, 1, 1, 0.19607843)
+position = Vector2(-8, -9)
+rotation = 1.5707964
+scale = Vector2(0.8, 1)
+shape = SubResource("CircleShape2D_7xvyq")
 debug_color = Color(0.8976801, 0.5684, 0.98, 0.41960785)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1185004685]

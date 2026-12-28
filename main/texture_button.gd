@@ -24,7 +24,7 @@ func _process(delta: float) -> void:
 func press():
 	if get_parent().timer != -1:
 		get_parent().start_game = true
-		Gamestate.camera.shake += 10
+		Gamestate.camera.shake += 3
 		y_scale_vel += -7
 		timer = 7
 		

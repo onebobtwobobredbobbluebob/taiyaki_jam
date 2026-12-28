@@ -16,6 +16,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if not get_parent().get_parent().zomb and (get_parent().get_parent().type == 2 or get_parent().get_parent().type == 3):
+		visible = true
 		if get_parent().flip_h:
 			position.x = (orig_x + temp_x) * -1
 			scale.x = -1
